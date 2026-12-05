@@ -6541,6 +6541,24 @@ const PH_REGION_ISLAND_GROUP = {
   'BARMM': 'mindanao'
 };
 
+function isDashboardPhilippineRegion(name) {
+    return Object.prototype.hasOwnProperty.call(PH_REGION_ISLAND_GROUP, name);
+}
+
+// Stored location label. Philippine regions stay region names. A country
+// name stored for someone outside the Philippines is shown as that country.
+// The literal "Overseas" remains for accounts captured before country names.
+function dashboardLocationLabel(name) {
+    if (name === 'unknown') return 'Not shared / unknown';
+    return name;
+}
+
+function dashboardLocationIcon(name) {
+    if (name === 'unknown') return '❔';
+    if (isDashboardPhilippineRegion(name)) return '📍';
+    return '🌏';
+}
+
 function renderRegionBreakdownList(byRegion) {
     const container = document.getElementById('regionBreakdownList');
     if (!container) return;
@@ -6557,13 +6575,8 @@ function renderRegionBreakdownList(byRegion) {
 
     const total = entries.reduce((sum, entry) => sum + entry.count, 0);
     container.innerHTML = entries.map((entry) => {
-        // 'unknown' = never shared/declined (no data at all). 'Overseas' =
-        // shared a REAL location, just not one of the 17 PH regions --
-        // deliberately kept distinct so this stat doesn't lump "didn't
-        // answer" and "answered, lives abroad" together. See
-        // ph-regions-geo.js classifyCoordinateToRegion.
-        const icon = entry.name === 'unknown' ? '❔' : entry.name === 'Overseas' ? '🌏' : '📍';
-        const label = entry.name === 'unknown' ? 'Not shared / unknown' : entry.name;
+        const icon = dashboardLocationIcon(entry.name);
+        const label = dashboardLocationLabel(entry.name);
         const percentage = total > 0 ? Math.round((entry.count / total) * 100) : 0;
         return `
             <div class="breakdown-item">
@@ -6595,10 +6608,10 @@ function renderRegionBreakdownList(byRegion) {
 // inconsistent, since both were hand-typed mock values) data paths.
 // Regional Distribution: partial coverage by design (GPS is opt-in, once at
 // signup) -- a glance stat, not a census. "unknown" covers declined/pending
-// (never shared, no data at all). "Overseas" is a real, successfully-shared
-// location that's just outside the 17 PH regions -- it counts toward
-// regionKnownTotal ("LOCATION SHARED") below but is deliberately excluded
-// from the Luzon/Visayas/Mindanao pie since it isn't a PH island group.
+// (never shared, no data at all). A stored country name is someone outside
+// the Philippines. The literal "Overseas" is only an older capture that has
+// not been shared again. Each of those names is its own row. They count as
+// location shared, and they are left out of the Luzon/Visayas/Mindanao slices.
 async function renderAgeGroupsBreakdown() {
     if (typeof isFirebaseOnline !== 'function' || !isFirebaseOnline()) {
         console.warn('⚠️ Total Users breakdowns: Firebase offline, skipping load');
@@ -6644,8 +6657,9 @@ async function renderAgeGroupsBreakdown() {
         setElementValue('usersNewDisplay', newCount.toLocaleString());
         setElementValue('usersVerifiedDisplay', (proCount + businessCount).toLocaleString());
 
-        // Regional Distribution -- island-group quick glance + pie, full
-        // 17-region breakdown list below it.
+        // Island slices are the 17 Philippine regions only. Country names and
+        // a leftover "Overseas" label still count as location shared, and
+        // each stored name is its own row in the list below.
         let luzonCount = 0, visayasCount = 0, mindanaoCount = 0;
         let regionKnownTotal = 0;
         Object.keys(byRegion).forEach((name) => {
@@ -8862,7 +8876,7 @@ function displayUserDetails(user) {
         : 'Not specified';
     document.getElementById('userAge').textContent = Number.isFinite(user.age) ? `${user.age} years old` : 'Not specified';
     document.getElementById('userEducation').textContent = user.education;
-    document.getElementById('userRegion').textContent = user.region;
+    document.getElementById('userRegion').textContent = dashboardLocationLabel(user.region);
     document.getElementById('userCity').textContent = user.city;
     const desktopPhoneEl = document.getElementById('userPhoneNumber');
     if (desktopPhoneEl) desktopPhoneEl.textContent = user.phoneNumber || 'Loading...';
@@ -8902,7 +8916,7 @@ function applyUserModerationExtras(user, extras) {
     const applicationsEl = document.getElementById('userApplications');
     const ipEl = document.getElementById('userIpAddress');
     const phoneEl = document.getElementById('userPhoneNumber');
-    if (regionEl) regionEl.textContent = user.region;
+    if (regionEl) regionEl.textContent = dashboardLocationLabel(user.region);
     if (cityEl) cityEl.textContent = user.city;
     if (phoneEl) phoneEl.textContent = user.phoneNumber;
     if (gigsListedEl) gigsListedEl.textContent = user.gigsListed;
@@ -10235,7 +10249,7 @@ function showUserDetailOverlay(user) {
             <div class="user-info-row">
                 <div class="user-info-item">
                     <div class="user-info-label">REGION:</div>
-                    <div class="user-info-value">${escapeHtml(String(user.region || ''))}</div>
+                    <div class="user-info-value">${escapeHtml(dashboardLocationLabel(String(user.region || '')))}</div>
                 </div>
                 <div class="user-info-item">
                     <div class="user-info-label">CITY:</div>
