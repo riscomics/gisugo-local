@@ -19,16 +19,25 @@ service firebase.storage {
         && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
     }
 
-    // Public profile photos (marketplace-facing avatars)
+    // Public profile photos. The app stores photo.jpg as JPEG after the
+    // browser resize. A direct upload must also be image/jpeg. No size cap:
+    // the stored file is the converted JPEG, not the camera original.
+    // Delete has no request.resource, so the type check is create/update only.
     match /profile_photos/{userId}/{allPaths=**} {
       allow read: if true;
-      allow write, delete: if isOwner(userId) || isAdmin();
+      allow create, update: if (isOwner(userId) || isAdmin())
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if isOwner(userId) || isAdmin();
     }
 
-    // Public job photos (listing thumbnails and gig images)
+    // Public job photos (listing thumbnails and gig images). Same JPEG
+    // backstop as profile photos. New, edit, and relist uploads already
+    // send image/jpeg.
     match /job_photos/{userId}/{allPaths=**} {
       allow read: if true;
-      allow write, delete: if isOwner(userId) || isAdmin();
+      allow create, update: if (isOwner(userId) || isAdmin())
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if isOwner(userId) || isAdmin();
     }
 
     // Sensitive ID docs (owner/admin only)
@@ -56,7 +65,9 @@ service firebase.storage {
     // stored on the ticket).
     match /support_photos/{uploaderId}/{allPaths=**} {
       allow read: if isAuthenticated();
-      allow write, delete: if isOwner(uploaderId);
+      allow create, update: if isOwner(uploaderId)
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if isOwner(uploaderId);
     }
 
     // Chat photos (strict participant-scoped access)
