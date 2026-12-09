@@ -19,6 +19,54 @@
         return document.getElementById(id);
     }
 
+    // Same characters as the jobs-page resign note. The label colon is not used here.
+    function isAllowedGigReasonChar(char) {
+        if (!char) return true;
+        if (/[\p{L}\p{N}\p{M}\p{Zs}\r\n]/u.test(char)) return true;
+        if (/[.,!?'"()\/$&@₱-]/.test(char)) return true;
+        if (/[’‘]/.test(char)) return true;
+        if (/[\p{Extended_Pictographic}\u200D\uFE0F]/u.test(char)) return true;
+        return false;
+    }
+
+    function sanitizeGigReason(value) {
+        return Array.from(String(value || ''))
+            .filter(isAllowedGigReasonChar)
+            .join('')
+            .slice(0, 55);
+    }
+
+    function blockGigReasonChars(inputEl) {
+        if (!inputEl || inputEl.dataset.gigReasonCharsBlocked === 'true') return;
+        inputEl.dataset.gigReasonCharsBlocked = 'true';
+        let lastShown = 0;
+        const guide = function () {
+            const now = Date.now();
+            if (now - lastShown < 1500) return;
+            lastShown = now;
+            if (typeof window.showTemporaryNotification === 'function') {
+                window.showTemporaryNotification('Only letters, numbers, emojis, spaces, and basic punctuation are allowed.');
+            }
+        };
+        inputEl.addEventListener('keydown', function (e) {
+            if (e.key.length === 1 && !isAllowedGigReasonChar(e.key)) {
+                e.preventDefault();
+                guide();
+            }
+        });
+        inputEl.addEventListener('paste', function (e) {
+            const pastedText = e.clipboardData ? e.clipboardData.getData('text') : '';
+            if (!Array.from(pastedText).some(function (char) { return !isAllowedGigReasonChar(char); })) return;
+            e.preventDefault();
+            guide();
+            const cleaned = Array.from(pastedText).filter(isAllowedGigReasonChar).join('');
+            const start = inputEl.selectionStart ?? inputEl.value.length;
+            const end = inputEl.selectionEnd ?? inputEl.value.length;
+            inputEl.setRangeText(cleaned, start, end, 'end');
+            inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    }
+
     // Same pattern as new-post2: one animationend handler per element (WeakMap),
     // so repeat taps cannot stack listeners.
     const shakeEndHandlers = new WeakMap();
@@ -975,8 +1023,8 @@
                 <div id="gigStatusDecisionBody" class="gig-decision-body"></div>
                 <div class="gig-decision-reason-wrap">
                     <label id="gigStatusReasonLabel" for="gigStatusReasonInput">Reason</label>
-                    <textarea id="gigStatusReasonInput" maxlength="200"></textarea>
-                    <div class="gig-decision-char-count"><span id="gigStatusReasonCount">0</span>/200 characters</div>
+                    <textarea id="gigStatusReasonInput" maxlength="55"></textarea>
+                    <div class="gig-decision-char-count"><span id="gigStatusReasonCount">0</span>/55 characters</div>
                 </div>
                 <div class="gig-decision-actions">
                     <button id="gigStatusDecisionCancelBtn" class="gig-status-secondary-btn" type="button">CANCEL</button>
@@ -1239,17 +1287,19 @@
         }
         reasonInput.value = '';
         if (reasonCount) reasonCount.textContent = '0';
+        blockGigReasonChars(reasonInput);
         reasonInput.placeholder = actionType === 'relist'
-            ? 'Enter reason for termination (minimum 2 characters)'
-            : 'Enter reason for resignation (minimum 2 characters)';
+            ? 'Brief note for worker (2-55 chars)'
+            : 'Brief note for customer (2-55 chars)';
         bodyEl.innerHTML = renderDecisionBodyHtml(getDecisionContent(actionType, activeLang, workerName));
         confirmBtn.textContent = actionType === 'relist' ? 'YES, VOID & RELIST' : 'YES, RESIGN';
         confirmBtn.disabled = true;
 
         const updateReasonState = function () {
-            const current = String(reasonInput.value || '');
-            const trimmed = current.trim();
-            if (reasonCount) reasonCount.textContent = String(current.length);
+            const sanitized = sanitizeGigReason(reasonInput.value);
+            if (sanitized !== reasonInput.value) reasonInput.value = sanitized;
+            const trimmed = sanitized.trim();
+            if (reasonCount) reasonCount.textContent = String(sanitized.length);
             confirmBtn.disabled = trimmed.length < 2;
         };
         reasonInput.oninput = updateReasonState;
@@ -1267,7 +1317,7 @@
 
         if (cancelBtn) cancelBtn.onclick = function () { showSingleGigStatusOverlay(ensureGigStatusOverlay()); };
         confirmBtn.onclick = async function () {
-            const reason = String(reasonInput.value || '').trim();
+            const reason = sanitizeGigReason(reasonInput.value).trim();
             if (reason.length < 2) {
                 if (typeof window.showTemporaryNotification === 'function') {
                     window.showTemporaryNotification('Please add a reason (minimum 2 characters).');

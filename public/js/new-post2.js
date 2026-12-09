@@ -163,6 +163,57 @@ function hasUnsupportedTextChars(value) {
     .some((char) => !isAllowedTextCharacter(char));
 }
 
+// Edit and relist show "Pickup at: value" in one box. The colon belongs to the
+// label. The same character block as a new gig applies to the value after it.
+function sanitizeEditExtra(raw) {
+  const text = String(raw || '');
+  const idx = text.indexOf(': ');
+  if (idx === -1) return sanitizeTextInput(text);
+  const label = text.slice(0, idx + 2).replace(/[<>]/g, '');
+  return label + sanitizeTextInput(text.slice(idx + 2));
+}
+
+function blockEditExtraChars(inputEl) {
+  if (!inputEl || inputEl.dataset.editExtraCharsBlocked === 'true') return;
+  inputEl.dataset.editExtraCharsBlocked = 'true';
+  let lastShown = 0;
+  const guide = () => {
+    const now = Date.now();
+    if (now - lastShown < 1500) return;
+    lastShown = now;
+    showInputGuideHint('Only letters, numbers, emojis, spaces, and basic punctuation are allowed.');
+  };
+  inputEl.addEventListener('keydown', function (e) {
+    if (e.key.length !== 1) return;
+    const idx = String(inputEl.value || '').indexOf(': ');
+    const prefixEnd = idx === -1 ? 0 : idx + 2;
+    const inValue = (inputEl.selectionStart ?? 0) >= prefixEnd && (inputEl.selectionEnd ?? 0) >= prefixEnd;
+    if (inValue) {
+      if (!isAllowedTextCharacter(e.key)) {
+        e.preventDefault();
+        guide();
+      }
+      return;
+    }
+    if (e.key === '<' || e.key === '>') {
+      e.preventDefault();
+      guide();
+    }
+  });
+  inputEl.addEventListener('input', function () {
+    const cleaned = sanitizeEditExtra(inputEl.value);
+    if (cleaned !== inputEl.value) {
+      const pos = inputEl.selectionStart;
+      inputEl.value = cleaned;
+      if (typeof pos === 'number') {
+        const next = Math.min(pos, cleaned.length);
+        inputEl.setSelectionRange(next, next);
+      }
+      guide();
+    }
+  });
+}
+
 function showInputGuideHint(message) {
   let hint = document.getElementById('np2-input-guide');
   if (!hint) {
@@ -3126,7 +3177,8 @@ function showEditForm(jobData, category) {
       const extras1Label = document.getElementById('editExtras1Label');
       if (extras1Group && extras1Input) {
         extras1Group.style.display = 'flex';
-        extras1Input.value = jobData.extras[0];
+        extras1Input.value = sanitizeEditExtra(jobData.extras[0]);
+        blockEditExtraChars(extras1Input);
         if (extras1Label) extras1Label.textContent = 'Location Details';
       }
     }
@@ -3136,7 +3188,8 @@ function showEditForm(jobData, category) {
       const extras2Label = document.getElementById('editExtras2Label');
       if (extras2Group && extras2Input) {
         extras2Group.style.display = 'flex';
-        extras2Input.value = jobData.extras[1];
+        extras2Input.value = sanitizeEditExtra(jobData.extras[1]);
+        blockEditExtraChars(extras2Input);
         if (extras2Label) extras2Label.textContent = 'Additional Info';
       }
     }
@@ -3497,8 +3550,8 @@ function syncEditFormToState(category) {
   np2State.endPeriod = document.querySelector('#editEndPeriodDropdown .np2-edit-dropdown-display')?.getAttribute('data-value') || 'PM';
   np2State.gigUseType = document.querySelector('#editPaymentTypeDropdown .np2-edit-dropdown-display')?.getAttribute('data-value') || 'Personal';
   np2State.paymentAmount = document.getElementById('editPaymentAmountInput').value;
-  const extras1 = document.getElementById('editExtras1Input')?.value?.trim();
-  const extras2 = document.getElementById('editExtras2Input')?.value?.trim();
+  const extras1 = sanitizeEditExtra(document.getElementById('editExtras1Input')?.value || '').trim();
+  const extras2 = sanitizeEditExtra(document.getElementById('editExtras2Input')?.value || '').trim();
   // Extract value part if format is "Label: Value" or "Label Value"
   np2State.extras1Value = extras1 ? (extras1.includes(': ') ? extras1.split(': ').slice(1).join(': ').trim() : extras1) : null;
   np2State.extras2Value = extras2 ? (extras2.includes(': ') ? extras2.split(': ').slice(1).join(': ').trim() : extras2) : null;
@@ -3646,8 +3699,8 @@ async function handleEditFormSubmit(jobId, category) {
   
   // Include extras if they exist
   const extras = [];
-  const extras1 = document.getElementById('editExtras1Input')?.value;
-  const extras2 = document.getElementById('editExtras2Input')?.value;
+  const extras1 = sanitizeEditExtra(document.getElementById('editExtras1Input')?.value || '').trim();
+  const extras2 = sanitizeEditExtra(document.getElementById('editExtras2Input')?.value || '').trim();
   if (extras1) extras.push(extras1);
   if (extras2) extras.push(extras2);
   if (extras.length > 0) {

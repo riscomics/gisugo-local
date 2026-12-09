@@ -9,6 +9,76 @@ function escapeHtml(value) {
         .replace(/'/g, '&#39;');
 }
 
+function stripAngleBrackets(value) {
+    return String(value || '').replace(/[<>]/g, '');
+}
+
+function blockAngleBracketsForInput(inputEl) {
+    if (!inputEl || inputEl.dataset.angleBracketsBlocked === 'true') return;
+    inputEl.dataset.angleBracketsBlocked = 'true';
+    let lastShown = 0;
+    const warn = () => {
+        const now = Date.now();
+        if (now - lastShown < 1500) return;
+        lastShown = now;
+        showToast('Angle brackets are not allowed.', 'error', 2000);
+    };
+    inputEl.addEventListener('keydown', function (e) {
+        if (e.key === '<' || e.key === '>') {
+            e.preventDefault();
+            warn();
+        }
+    });
+    inputEl.addEventListener('paste', function (e) {
+        const pasted = e.clipboardData ? e.clipboardData.getData('text') : '';
+        if (!/[<>]/.test(pasted)) return;
+        e.preventDefault();
+        const cleaned = stripAngleBrackets(pasted);
+        const start = inputEl.selectionStart ?? inputEl.value.length;
+        const end = inputEl.selectionEnd ?? inputEl.value.length;
+        inputEl.setRangeText(cleaned, start, end, 'end');
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        warn();
+    });
+    inputEl.addEventListener('input', function () {
+        const cleaned = stripAngleBrackets(inputEl.value);
+        if (cleaned === inputEl.value) return;
+        const pos = inputEl.selectionStart;
+        inputEl.value = cleaned;
+        if (typeof pos === 'number') {
+            const next = Math.min(pos, cleaned.length);
+            try { inputEl.setSelectionRange(next, next); } catch (_) {}
+        }
+        warn();
+    });
+}
+
+function blockAdminTextAngleBrackets() {
+    [
+        'suspensionNotesTextarea',
+        'contactUserMessageInput',
+        'contactMessageInput',
+        'floatingReplyTextarea',
+        'publicSubjectInput',
+        'publicMessageTextarea',
+        'maintenanceTitle',
+        'maintenanceMessage',
+        'maintenanceContact',
+        'techWarningTitle',
+        'techWarningMessage',
+        'techWarningETA',
+        'adItemId',
+        'adItemImageSrc',
+        'adItemAltText',
+        'adItemActionTarget',
+        'adItemExternalUrl',
+        'adItemVideoUrl',
+        'adItemVideoThumbnail'
+    ].forEach(function (id) {
+        blockAngleBracketsForInput(document.getElementById(id));
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     console.log('🎯 Admin Dashboard initialized');
     
@@ -55,6 +125,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize admin profile dropdown
     initializeAdminDropdown();
+
+    blockAdminTextAngleBrackets();
 });
 
 // ===== SIDEBAR TOGGLE SYSTEM =====
@@ -4078,7 +4150,7 @@ function initializeSupportReplyModal() {
 
     sendFloatingReplyBtn?.addEventListener('click', async () => {
         const textarea = document.getElementById('floatingReplyTextarea');
-        const replyText = (textarea?.value || '').trim();
+        const replyText = stripAngleBrackets(textarea?.value || '').trim();
         if (!replyText) {
             showToast('Please enter a reply message.', 'error', 2000);
             return;
@@ -4295,8 +4367,8 @@ function initializeSupportComposeOverlay() {
 
     sendBtn?.addEventListener('click', async () => {
         const category = categorySelect?.value || '';
-        const subject = (subjectInput?.value || '').trim();
-        const message = (messageTextarea?.value || '').trim();
+        const subject = stripAngleBrackets(subjectInput?.value || '').trim();
+        const message = stripAngleBrackets(messageTextarea?.value || '').trim();
 
         if (!category || !subject || !message) {
             showToast('Please fill in category, subject, and message.', 'error', 2500);
@@ -5378,7 +5450,7 @@ function initializeContactGigOverlay() {
             return;
         }
         const recipient = document.getElementById('contactRecipientSelect')?.value;
-        const message = (document.getElementById('contactMessageInput')?.value || '').trim();
+        const message = stripAngleBrackets(document.getElementById('contactMessageInput')?.value || '').trim();
         if (!recipient) {
             showToast('Please select a recipient', 'error', 2000);
             return;
@@ -7918,8 +7990,8 @@ function initializeTechWarningComposer() {
     // Save warning
     if (saveBtn) {
         saveBtn.addEventListener('click', () => {
-            const title = titleInput.value.trim();
-            const message = messageTextarea.value.trim();
+            const title = stripAngleBrackets(titleInput.value).trim();
+            const message = stripAngleBrackets(messageTextarea.value).trim();
             
             // Validation
             if (!title) {
@@ -7937,7 +8009,7 @@ function initializeTechWarningComposer() {
                 title: title,
                 message: message,
                 severity: severitySelect.value,
-                eta: etaInput.value.trim(),
+                eta: stripAngleBrackets(etaInput.value).trim(),
                 lastUpdated: new Date().toISOString()
             };
             
@@ -8152,8 +8224,8 @@ function initializeMaintenanceComposer() {
     // Save maintenance
     if (saveBtn) {
         saveBtn.addEventListener('click', () => {
-            const title = titleInput.value.trim();
-            const message = messageTextarea.value.trim();
+            const title = stripAngleBrackets(titleInput.value).trim();
+            const message = stripAngleBrackets(messageTextarea.value).trim();
             const startTime = startTimeInput.value;
             const endTime = endTimeInput.value;
             
@@ -8190,7 +8262,7 @@ function initializeMaintenanceComposer() {
                 message: message,
                 startTime: startTime,
                 endTime: endTime,
-                contact: contactInput.value.trim(),
+                contact: stripAngleBrackets(contactInput.value).trim(),
                 lastUpdated: new Date().toISOString()
             };
             
@@ -9530,7 +9602,7 @@ function initializeContactUserOverlay() {
             showToast('No user selected.', 'error', 2000);
             return;
         }
-        const message = (messageInput?.value || '').trim();
+        const message = stripAngleBrackets(messageInput?.value || '').trim();
         if (!message) {
             showToast('Please enter a message', 'error', 2000);
             return;
@@ -9628,7 +9700,7 @@ function initializeUserConfirmationOverlays() {
             const durationSelect = document.getElementById('suspensionDurationSelect');
             
             const reason = reasonSelect ? reasonSelect.value : '';
-            const notes = notesTextarea ? notesTextarea.value.trim() : '';
+            const notes = notesTextarea ? stripAngleBrackets(notesTextarea.value).trim() : '';
             const duration = durationSelect ? durationSelect.value : 'indefinite';
             
             // Validate required fields
@@ -10903,15 +10975,15 @@ function syncAdPanelFormFromState() {
 }
 
 function getAdItemFormData() {
-    const adId = (document.getElementById('adItemId')?.value || '').trim();
+    const adId = stripAngleBrackets(document.getElementById('adItemId')?.value || '').trim();
     const type = document.getElementById('adItemType')?.value || 'site_offer';
-    const imageSrc = (document.getElementById('adItemImageSrc')?.value || '').trim();
-    const altText = (document.getElementById('adItemAltText')?.value || '').trim();
+    const imageSrc = stripAngleBrackets(document.getElementById('adItemImageSrc')?.value || '').trim();
+    const altText = stripAngleBrackets(document.getElementById('adItemAltText')?.value || '').trim();
     const actionTypeInput = document.getElementById('adItemActionType')?.value || 'navigate';
-    const actionTarget = (document.getElementById('adItemActionTarget')?.value || '').trim();
-    const externalUrl = (document.getElementById('adItemExternalUrl')?.value || '').trim();
-    const videoUrl = (document.getElementById('adItemVideoUrl')?.value || '').trim();
-    const videoThumbnail = (document.getElementById('adItemVideoThumbnail')?.value || '').trim();
+    const actionTarget = stripAngleBrackets(document.getElementById('adItemActionTarget')?.value || '').trim();
+    const externalUrl = stripAngleBrackets(document.getElementById('adItemExternalUrl')?.value || '').trim();
+    const videoUrl = stripAngleBrackets(document.getElementById('adItemVideoUrl')?.value || '').trim();
+    const videoThumbnail = stripAngleBrackets(document.getElementById('adItemVideoThumbnail')?.value || '').trim();
     const weight = Math.max(1, parseInt(document.getElementById('adItemWeight')?.value || '100', 10));
     const status = document.getElementById('adItemStatus')?.value || 'active';
     const maxImpressions = Math.max(0, parseInt(document.getElementById('adItemMaxImpressions')?.value || '0', 10));

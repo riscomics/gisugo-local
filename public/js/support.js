@@ -10873,8 +10873,8 @@ function getSupportEmptyStateHTML(messageText, detailText) {
     return `
         <div class="messages-placeholder">
             <div class="placeholder-icon">📧</div>
-            <h3>${messageText}</h3>
-            <p>${detailText}</p>
+            <h3>${escapeHtml(messageText)}</h3>
+            <p>${escapeHtml(detailText)}</p>
             <small>Tap Write (✏️) to send a new request.</small>
         </div>
     `;
@@ -11244,7 +11244,7 @@ const MESSAGE_FILTER_CLEANUPS = new Map();
                     } else {
                         listContainer.innerHTML = `
                             <div style="text-align: center; padding: 2rem; color: #a0aec0;">
-                                <p>No ${currentTab} messages found${currentSearchTerm ? ` for "${currentSearchTerm}"` : ''}</p>
+                                <p>No ${escapeHtml(currentTab)} messages found${currentSearchTerm ? ` for "${escapeHtml(currentSearchTerm)}"` : ''}</p>
                             </div>
                         `;
                     }
