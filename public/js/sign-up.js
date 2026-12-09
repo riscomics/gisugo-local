@@ -1063,7 +1063,9 @@ function validateField(field) {
       if (!isValidPhone(value, countryCode)) {
         showError(fieldId, countryCode === '+63'
           ? 'Enter a valid PH mobile number (e.g. 9123456789)'
-          : 'Please enter a valid phone number');
+          : countryCode === '+1'
+            ? 'Enter a 10-digit US or Canada number'
+            : 'That number does not match the selected country code');
         return false;
       }
       break;
@@ -1196,17 +1198,12 @@ function getPhoneDigits(value) {
   return String(value || '').replace(/\D/g, '');
 }
 
-// Basic phone validation. For PH (+63) we expect a 10-digit mobile starting
-// with 9 (a leading 0 is tolerated and stripped). Other countries just need a
-// plausible 7–15 digit number. This is a format check only — no SMS is sent.
+// Basic phone validation. Same length rules as normalizePhoneNumber.
+// Philippines: 10-digit mobile starting with 9. Other listed countries use
+// that country's length. This is a format check only — no SMS is sent.
 function isValidPhone(value, countryCode = '+63') {
-  let digits = getPhoneDigits(value);
-  if (!digits) return false;
-  if (countryCode === '+63') {
-    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
-    return digits.length === 10 && digits.startsWith('9');
-  }
-  return digits.length >= 7 && digits.length <= 15;
+  if (typeof normalizePhoneNumber !== 'function') return false;
+  return !!normalizePhoneNumber(value, countryCode);
 }
 
 // Build the stored E.164-ish phone string from the country code + entered digits.

@@ -661,6 +661,31 @@ const PHONE_COUNTRY_CODES = ["+971", "+63", "+44", "+61", "+81", "+82", "+65", "
 
 // Mirrors normalizePhoneNumber() in public/js/firebase-auth.js — the outputs
 // MUST match or a login created client-side could never be synced here.
+// Must match PHONE_NATIONAL_LENGTH in public/js/firebase-auth.js.
+const PHONE_NATIONAL_LENGTH = {
+  "1": [10, 10],
+  "44": [10, 10],
+  "61": [9, 9],
+  "81": [9, 10],
+  "82": [9, 11],
+  "65": [8, 8],
+  "60": [9, 10],
+  "66": [9, 9],
+  "84": [9, 9],
+  "62": [9, 12],
+  "971": [9, 9],
+  "49": [10, 11],
+  "33": [9, 9],
+  "86": [11, 11],
+  "91": [10, 10]
+};
+
+function nationalPhoneLengthOk(ccDigits, nationalDigits) {
+  const rule = PHONE_NATIONAL_LENGTH[ccDigits];
+  if (!rule) return nationalDigits.length >= 7 && nationalDigits.length <= 15;
+  return nationalDigits.length >= rule[0] && nationalDigits.length <= rule[1];
+}
+
 function normalizePhoneForLogin(stored) {
   const s = String(stored || "").trim();
   if (!s) return null;
@@ -681,7 +706,7 @@ function normalizePhoneForLogin(stored) {
   }
   if (digits.startsWith(ccDigits)) digits = digits.slice(ccDigits.length);
   digits = digits.replace(/^0+/, "");
-  if (digits.length < 5 || digits.length > 15) return null;
+  if (!nationalPhoneLengthOk(ccDigits, digits)) return null;
   return "+" + ccDigits + digits;
 }
 

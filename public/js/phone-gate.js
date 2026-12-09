@@ -43,13 +43,10 @@
   }
 
   function isValidPhone(value, countryCode) {
-    let digits = getPhoneDigits(value);
-    if (!digits) return false;
-    if (countryCode === '+63') {
-      if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
-      return digits.length === 10 && digits.startsWith('9');
+    if (typeof window.normalizePhoneNumber === 'function') {
+      return !!window.normalizePhoneNumber(value, countryCode);
     }
-    return digits.length >= 7 && digits.length <= 15;
+    return false;
   }
 
   function buildFullPhoneNumber(countryCode, value) {
@@ -167,7 +164,9 @@
     if (!isValidPhone(raw, cc)) {
       els.error.textContent = cc === '+63'
         ? 'Enter a valid PH mobile number (e.g. 9123456789).'
-        : 'Enter a valid phone number (7\u201315 digits).';
+        : cc === '+1'
+          ? 'Enter a 10-digit US or Canada number.'
+          : 'That number does not match the selected country code.';
       return;
     }
     const full = buildFullPhoneNumber(cc, raw);

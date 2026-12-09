@@ -1117,6 +1117,33 @@ const PHONE_SYNTHETIC_EMAIL_DOMAIN = 'phone.gisugo.app';
  * @param {string} [countryCode='+63'] - Selected country dial code, e.g. '+63'.
  * @returns {string|null} canonical '+<cc><national>' or null when invalid.
  */
+// National digit counts for the country codes on the signup and login lists.
+// Exact where that country has one mobile length. A short range only where
+// the length really varies. Must match PHONE_NATIONAL_LENGTH in functions/index.js.
+const PHONE_NATIONAL_LENGTH = {
+  '1': [10, 10],
+  '44': [10, 10],
+  '61': [9, 9],
+  '81': [9, 10],
+  '82': [9, 11],
+  '65': [8, 8],
+  '60': [9, 10],
+  '66': [9, 9],
+  '84': [9, 9],
+  '62': [9, 12],
+  '971': [9, 9],
+  '49': [10, 11],
+  '33': [9, 9],
+  '86': [11, 11],
+  '91': [10, 10]
+};
+
+function nationalPhoneLengthOk(ccDigits, nationalDigits) {
+  const rule = PHONE_NATIONAL_LENGTH[ccDigits];
+  if (!rule) return nationalDigits.length >= 7 && nationalDigits.length <= 15;
+  return nationalDigits.length >= rule[0] && nationalDigits.length <= rule[1];
+}
+
 function normalizePhoneNumber(phone, countryCode) {
   let digits = String(phone == null ? '' : phone).replace(/\D/g, '');
   const ccDigits = String(countryCode || '+63').replace(/\D/g, '') || '63';
@@ -1130,10 +1157,10 @@ function normalizePhoneNumber(phone, countryCode) {
     return '+63' + digits;
   }
 
-  // Other countries: strip a leading country code or trunk 0, then sanity-check length.
+  // Other countries: strip a leading country code or trunk 0, then the length for that code.
   if (digits.startsWith(ccDigits)) digits = digits.slice(ccDigits.length);
   digits = digits.replace(/^0+/, '');
-  if (digits.length < 5 || digits.length > 15) return null;
+  if (!nationalPhoneLengthOk(ccDigits, digits)) return null;
   return '+' + ccDigits + digits;
 }
 
