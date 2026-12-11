@@ -1625,6 +1625,15 @@ function beginFaceCaptureCountdown() {
   }, 1000);
 }
 
+function facePosterDataUrlToBlob(dataUrl) {
+  const comma = String(dataUrl).indexOf(',');
+  if (comma < 0) throw new Error('Invalid face poster');
+  const binary = atob(String(dataUrl).slice(comma + 1));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: 'image/jpeg' });
+}
+
 async function persistFaceVerificationToBackend(posterDataUrl, recordedBlob) {
   const userId = typeof getCurrentUserId === 'function' ? getCurrentUserId() : null;
   if (!userId) {
@@ -1640,8 +1649,7 @@ async function persistFaceVerificationToBackend(posterDataUrl, recordedBlob) {
     try {
       console.info('[FV_SAVE_STAGE]', { stage: 'poster_upload_start', userId });
       if (typeof firebase !== 'undefined' && firebase.storage) {
-        const response = await fetch(posterDataUrl);
-        const blob = await response.blob();
+        const blob = facePosterDataUrlToBlob(posterDataUrl);
         const storageRef = firebase.storage().ref();
         resolvedPosterPath = `face_verification/${userId}/face_poster.jpg`;
         const facePosterRef = storageRef.child(resolvedPosterPath);

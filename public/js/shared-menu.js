@@ -629,8 +629,28 @@ function appendLogoutWithRetry(container, attempt = 0) {
   }
 }
 
+function showSharedLogoutWait() {
+  if (document.getElementById('sharedLogoutWait')) return;
+  const style = document.createElement('style');
+  style.id = 'sharedLogoutWaitStyle';
+  style.textContent = ''
+    + '#sharedLogoutWait{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);color:#fff;font-family:Arial,Helvetica,sans-serif;}'
+    + '#sharedLogoutWait .shared-logout-emoji{font-size:72px;margin-bottom:18px;animation:sharedLogoutWave 1.5s ease-in-out infinite;}'
+    + '#sharedLogoutWait .shared-logout-spinner{width:60px;height:60px;border:5px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:sharedLogoutSpin 1s linear infinite;margin-bottom:16px;}'
+    + '#sharedLogoutWait .shared-logout-text{font-size:18px;font-weight:600;}'
+    + '@keyframes sharedLogoutWave{0%,100%{transform:rotate(0deg);}25%{transform:rotate(20deg);}75%{transform:rotate(-20deg);}}'
+    + '@keyframes sharedLogoutSpin{to{transform:rotate(360deg);}}';
+  document.head.appendChild(style);
+  const overlay = document.createElement('div');
+  overlay.id = 'sharedLogoutWait';
+  overlay.setAttribute('role', 'status');
+  overlay.innerHTML = '<div class="shared-logout-emoji">👋</div><div class="shared-logout-spinner"></div><div class="shared-logout-text">Logging out...</div>';
+  document.body.appendChild(overlay);
+}
+
 async function handleSharedMenuLogout() {
   closeAllSharedMenuOverlays();
+  showSharedLogoutWait();
 
   if (typeof logout === 'function') {
     const result = await logout();
