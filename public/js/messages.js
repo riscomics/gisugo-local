@@ -2004,8 +2004,40 @@ async function loadCustomerInterviews() {
     await loadRoleChats('customer');
 }
 
+// Chat stays in this file. The page does not start it until Business chat is opened.
+const CHATS_PAGE_UNAVAILABLE = true;
+
+function showChatsUnavailableNotice() {
+    if (document.getElementById('chatsUnavailableNotice')) return;
+    const style = document.createElement('style');
+    style.textContent = ''
+        + '#chatsUnavailableNotice{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#1a202c;color:#f0f4f8;font-family:Arial,Helvetica,sans-serif;text-align:center;}'
+        + '#chatsUnavailableNotice .chats-unavailable-card{width:min(420px,100%);}'
+        + '#chatsUnavailableNotice h1{margin:0 0 12px;font-size:1.6rem;font-weight:800;}'
+        + '#chatsUnavailableNotice p{margin:0 0 22px;color:#9ca3af;font-size:1rem;line-height:1.45;}'
+        + '#chatsUnavailableNotice a{display:inline-block;padding:12px 22px;border-radius:12px;background:#10b981;color:#111827;font-weight:800;text-decoration:none;}';
+    document.head.appendChild(style);
+    const overlay = document.createElement('div');
+    overlay.id = 'chatsUnavailableNotice';
+    overlay.setAttribute('role', 'status');
+    overlay.innerHTML = '<div class="chats-unavailable-card"><h1>Chat is a future feature</h1><p>It is not available yet.</p><a href="index.html">Home</a></div>';
+    document.body.appendChild(overlay);
+}
+
 // Initialize the Messages app when DOM is ready
 document.addEventListener('DOMContentLoaded', async function() {
+    if (CHATS_PAGE_UNAVAILABLE) {
+        if (typeof window.requireVerifiedEmailForPage === 'function') {
+            const accessAllowed = await window.requireVerifiedEmailForPage({
+                pageName: 'Messages',
+                redirectOnUnauth: 'login.html?redirect=messages.html'
+            });
+            if (!accessAllowed) return;
+        }
+        showChatsUnavailableNotice();
+        return;
+    }
+
     requestMessagesPageLoadingOverlay(2200);
     MESSAGES_PAGE_LOADING_STATE.hideTimerId = setTimeout(() => {
         hideMessagesPageLoadingOverlay();
@@ -2082,6 +2114,10 @@ function guardedExecuteAllCleanups() {
 window.addEventListener('pagehide', guardedExecuteAllCleanups);
 window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
+    if (CHATS_PAGE_UNAVAILABLE) {
+        showChatsUnavailableNotice();
+        return;
+    }
     requestMessagesPageLoadingOverlay(2200);
     initializeWorkerAlertsTab()
         .catch((error) => {

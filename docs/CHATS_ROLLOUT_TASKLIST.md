@@ -1,6 +1,6 @@
 # Chats rollout
 
-> Status: **Not started.** The page stays up until Peter assigns the "now" list below. Do not touch Firestore rules or Storage rules in either list.
+> Status: **Page notice is in place.** Signed-in visitors to `messages.html` see the future-feature screen and the chat does not start. Firestore rules and Storage rules are unchanged. The Business launch list below is not started.
 
 `messages.html` is hidden from the menu and still opens by address. Signed-out visitors are sent to login. Signed-in visitors get the old three-tab page: Alerts, Chats, and Support. The Chats composer writes `chat_threads` and `chat_messages`.
 
