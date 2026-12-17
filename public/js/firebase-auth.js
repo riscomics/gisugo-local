@@ -2072,10 +2072,9 @@ function requestAndSubmitDeviceLocation() {
           finish({ success: false, reason: 'classify-failed' });
           return;
         }
-        // Returns one of the 17 PH region names, or 'Overseas' for a real
-        // shared location outside the Philippines -- both are valid,
-        // successful outcomes. Only a falsy null means classification
-        // itself failed (bad coords, or the boundary GeoJSON didn't load).
+        // A Philippine region, a country name, or 'Overseas' when the point
+        // was shared but no country polygon contains it. Only null means
+        // classification failed.
         const region = await classifyCoordinateToRegion(latitude, longitude);
         if (!region) {
           console.warn('⚠️ Could not save location: region classification failed to load/run', { latitude, longitude });

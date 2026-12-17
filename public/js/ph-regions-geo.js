@@ -23,6 +23,7 @@
 // fallback resolved it correctly.
 (function () {
   let regionsDataPromise = null;
+  let countriesDataPromise = null;
 
   function loadRegionsData() {
     if (!regionsDataPromise) {
@@ -38,6 +39,29 @@
         });
     }
     return regionsDataPromise;
+  }
+
+  // Natural Earth 50m admin-0 countries, public domain, simplified to country
+  // name plus 0.01-degree coordinates. Downloaded only for a point that is
+  // not inside a Philippine region. No paid geocoding service.
+  function loadCountriesData() {
+    if (!countriesDataPromise) {
+      countriesDataPromise = fetch('public/data/countries.geojson')
+        .then((res) => {
+          if (!res.ok) throw new Error('Failed to fetch countries.geojson: ' + res.status);
+          return res.json();
+        })
+        .catch((error) => {
+          console.error('Failed to load country boundary data:', error);
+          countriesDataPromise = null;
+          throw error;
+        });
+    }
+    return countriesDataPromise;
+  }
+
+  function findContainingCountry(lat, lng, features) {
+    return findContainingRegion(lat, lng, features);
   }
 
   function pointInRing(x, y, ring) {
@@ -120,33 +144,37 @@
   }
 
   /**
-   * Classify a lat/lng coordinate into one of the 17 official PH regions, or
-   * the sentinel 'Overseas' if the point is a real, successfully-shared
-   * location that simply isn't in the Philippines. 'Overseas' is a genuine,
-   * useful result -- it means "we know where they are, it's just not one of
-   * the 17" -- deliberately distinct from returning null, which means "we
-   * have no usable answer at all" (bad input, or the boundary data failed
-   * to load) and correctly leaves the account in the separate "unknown"
-   * bucket (declined/hasn't shared/hasn't reached the explainer yet).
+   * Classify a lat/lng coordinate into one of the 17 official PH regions, a
+   * country name when the point is outside those regions, or 'Overseas' when
+   * the point was shared but no country polygon contains it (open ocean, or
+   * the country file failed to load). null means classification itself
+   * failed and the account stays unknown.
    * @param {number} lat
    * @param {number} lng
-   * @returns {Promise<string|null>} region name, 'Overseas', or null on failure
+   * @returns {Promise<string|null>}
    */
   async function classifyCoordinateToRegion(lat, lng) {
     if (typeof lat !== 'number' || typeof lng !== 'number' || Number.isNaN(lat) || Number.isNaN(lng)) {
       return null;
     }
-    if (!isWithinPhilippinesBoundingBox(lat, lng)) {
-      console.log('📍 Location outside the Philippines -- marking Overseas', { lat, lng });
-      return 'Overseas';
+    if (isWithinPhilippinesBoundingBox(lat, lng)) {
+      try {
+        const data = await loadRegionsData();
+        const features = data.features || [];
+        const region = findContainingRegion(lat, lng, features) || findNearestRegion(lat, lng, features);
+        if (region) return region;
+      } catch (error) {
+        return null;
+      }
     }
     try {
-      const data = await loadRegionsData();
-      const features = data.features || [];
-      return findContainingRegion(lat, lng, features) || findNearestRegion(lat, lng, features) || 'Overseas';
+      const data = await loadCountriesData();
+      const country = findContainingCountry(lat, lng, data.features || []);
+      if (country) return country;
     } catch (error) {
-      return null;
+      // A shared point with no country file still counts as Overseas.
     }
+    return 'Overseas';
   }
 
   window.classifyCoordinateToRegion = classifyCoordinateToRegion;
