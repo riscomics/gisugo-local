@@ -48,8 +48,51 @@
     .legal-container {
       max-width: 820px;
       margin: 0 auto;
-      padding-top: 32px;
+      padding-top: 24px;
     }
+
+    .disclaimer-lang-tabs {
+      display: flex;
+      gap: clamp(6px, 1.5vw, 8px);
+      margin-bottom: 24px;
+      padding: clamp(6px, 1.5vw, 8px);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: clamp(10px, 2.5vw, 14px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .lang-tab {
+      flex: 1;
+      padding: clamp(12px, 3vw, 16px) clamp(8px, 2vw, 12px);
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: clamp(8px, 2vw, 10px);
+      color: #94a3b8;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(0.8rem, 2.3vw, 0.9rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .lang-tab:hover {
+      background: rgba(51, 65, 85, 0.8);
+      border-color: rgba(148, 163, 184, 0.4);
+      color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .lang-tab.active {
+      background: linear-gradient(135deg, rgba(72, 187, 120, 0.25), rgba(52, 211, 153, 0.15));
+      border-color: rgba(72, 187, 120, 0.5);
+      color: #6ee7b7;
+      box-shadow: 0 4px 12px rgba(72, 187, 120, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .legal-lang-content { display: none; }
+    .legal-lang-content.active { display: block; }
 
     .legal-container h1 {
       font-size: 2rem;
@@ -95,52 +138,173 @@
 <body>
   <div class="legal-topbar">
     <a class="legal-brand" href="index.html">GISUGO</a>
-    <a class="legal-home-link" href="index.html">← Back to GISUGO</a>
+    <a class="legal-home-link" href="index.html" id="legalHomeLink">← Back to GISUGO</a>
   </div>
 
   <main class="legal-container">
-    <h1>Terms of Service</h1>
-    <div class="legal-updated">Last updated: July 8, 2026</div>
+    <div class="disclaimer-lang-tabs" id="termsLangTabs">
+      <button class="lang-tab active" data-lang="english" type="button">English</button>
+      <button class="lang-tab" data-lang="bisaya" type="button">Bisaya</button>
+      <button class="lang-tab" data-lang="tagalog" type="button">Tagalog</button>
+    </div>
 
-    <p class="legal-intro">GISUGO ("we", "us", or "our") operates the GISUGO platform, which connects customers with workers for local gigs and services. These Terms of Service govern your access to and use of GISUGO. By using the platform, you agree to be bound by these terms.</p>
+    <div class="legal-lang-content active" data-lang-content="english">
+      <h1>Terms of Service</h1>
+      <div class="legal-updated">Last updated: December 19, 2026</div>
 
-    <h2>1. Acceptance of Terms</h2>
-    <p>By accessing and using GISUGO, you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree, you may not use the platform.</p>
+      <p class="legal-intro">These terms cover use of GISUGO, a listing board that connects customers and workers for local gigs. GISUGO is operated by Real Interface Studios LLC. By creating an account or using the site, you agree to these terms. If you do not agree, do not use GISUGO.</p>
 
-    <h2>2. Use License</h2>
-    <p>Permission is granted to use GISUGO for personal, non-commercial purposes of posting gigs, searching for work, and connecting with other users, in accordance with these terms.</p>
+      <h2>1. What GISUGO is</h2>
+      <p>GISUGO lets a customer post a gig and lets a worker apply or receive an offer. GISUGO is not the customer, is not the worker, and is not a party to the gig. GISUGO does not employ the worker. GISUGO does not supervise the work, set the worker's hours, or decide how the work is done.</p>
+      <p>A sentence on this site does not decide whether a customer and a worker have an employment relationship. Under Philippine labor rules, that depends on how the work is actually arranged and done.</p>
 
-    <h2>3. User Responsibilities</h2>
-    <p>Users must:</p>
-    <ul>
-      <li>Provide accurate and truthful information</li>
-      <li>Maintain the confidentiality of their account</li>
-      <li>Not engage in fraudulent activities</li>
-      <li>Respect other users and maintain professional conduct</li>
-      <li>Complete agreed-upon work or payment obligations</li>
-    </ul>
+      <h2>2. Who may use it</h2>
+      <p>You must be 18 or older. You must give accurate information and keep your account secure. One person may not use another person's account.</p>
 
-    <h2>4. Payment Terms</h2>
-    <p>GISUGO facilitates connections between customers and workers. Payment terms are agreed upon between the parties involved. GISUGO is not responsible for payment disputes between users.</p>
+      <h2>3. Gigs and conduct</h2>
+      <p>You may use GISUGO to post gigs, look for work, and connect with other users, including for paid local work. You must not post or arrange illegal work, work that exploits a child, fraud, harassment, or a listing that misleads the other person. GISUGO may remove a listing or suspend an account that breaks these terms.</p>
 
-    <h2>5. Account Termination</h2>
-    <p>We reserve the right to terminate or suspend accounts that violate these terms, without prior notice.</p>
+      <h2>4. Payment</h2>
+      <p>The customer and the worker agree the price and pay each other directly. GISUGO does not collect, hold, or send the gig payment, does not take a commission from the gig, and does not recover unpaid amounts. Each person is responsible for any tax that applies to money they pay or receive. GISUGO does not withhold tax or issue BIR forms.</p>
 
-    <h2>6. Limitation of Liability</h2>
-    <p>GISUGO acts solely as a platform connecting customers and workers. We are not responsible for the quality of work performed, payment issues, or disputes between parties.</p>
+      <h2>5. Verification and safety</h2>
+      <p>Face Verification is a short selfie video. It helps show that an account belongs to a real person. It is not a background check, a government ID check, or a guarantee of safety, honesty, or work quality. You are responsible for your own judgment when you meet or hire someone.</p>
 
-    <h2>7. Intellectual Property</h2>
-    <p>All content, trademarks, and data on this platform are the property of GISUGO and are protected by applicable intellectual property laws.</p>
+      <h2>6. Your content</h2>
+      <p>You keep ownership of the text and photos you post. You give GISUGO permission to show that content on the service so the listing and profile can work. GISUGO's name, logo, and site design stay with GISUGO.</p>
 
-    <h2>8. Changes to Terms</h2>
-    <p>We reserve the right to modify these terms at any time. When we do, we will revise the "Last updated" date at the top of this page. Continued use of the platform constitutes acceptance of the modified terms.</p>
+      <h2>7. Limits</h2>
+      <p>GISUGO does not guarantee that a gig will be filled, that work will be done well, that payment will be made, or that a meeting will be safe.</p>
+      <p>GISUGO does not provide insurance. That includes health insurance, accident insurance, liability coverage, and workers' compensation. GISUGO does not pay for injury, property damage, lost or stolen items, or unpaid work. Face Verification is not insurance. If you want insurance for yourself, your property, or the work, you arrange that yourself.</p>
 
-    <h2>9. Contact Information</h2>
-    <p>For questions about these Terms of Service, contact us at <a href="mailto:contact@realinterfacestudios.com">contact@realinterfacestudios.com</a>.</p>
+      <h2>8. Account suspension</h2>
+      <p>We may suspend or close an account that violates these terms, including for fraud, abuse, or a banned phone used to open another account.</p>
+      <p>If cooperating with an investigation becomes necessary, GISUGO may disclose account information to the proper authorities.</p>
+
+      <h2>9. Changes</h2>
+      <p>When we change these terms, we update the date at the top of this page. Continued use after that date means you accept the updated terms.</p>
+
+      <h2>10. Contact</h2>
+      <p>Questions about these terms: use the support system on the <a href="support.html">Support</a> page.</p>
+      <p>Privacy is covered separately in the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="legal-lang-content" data-lang-content="bisaya">
+      <h1>Mga Termino sa Serbisyo</h1>
+      <div class="legal-updated">Katapusang gi-update: Disyembre 19, 2026</div>
+
+      <p class="legal-intro">Kini nga mga termino para sa paggamit sa GISUGO, usa ka listing board nga nagkonektar sa customers ug workers para sa lokal nga gigs. Ang GISUGO gipadagan sa Real Interface Studios LLC. Kung maghimo ka og account o mogamit sa site, gidawat nimo kini nga mga termino. Kung dili ka mouyon, ayaw gamita ang GISUGO.</p>
+
+      <h2>1. Unsa ang GISUGO</h2>
+      <p>Ang GISUGO nagtugot sa customer nga mag-post og gig, ug sa worker nga mo-apply o makadawat og offer. Dili customer ang GISUGO, dili worker, ug dili apil sa gig. Dili employer sa worker ang GISUGO. Dili kini magdumala sa trabaho, dili magtakda sa oras sa worker, ug dili magdesisyon kung unsaon pagbuhat ang trabaho.</p>
+      <p>Ang usa ka tudling-pulong niini nga site dili magdesisyon kung adunay employer-employee relationship ang customer ug worker. Sumala sa labor rules sa Pilipinas, depende na sa tinuod nga paghikay ug pagbuhat sa trabaho.</p>
+
+      <h2>2. Kinsa ang makagamit</h2>
+      <p>Kinahanglan 18 anyos ka pataas. Kinahanglan tinuod ang imong impormasyon, ug ampingi ang imong account. Dili pwede gamiton sa usa ka tawo ang account sa lain.</p>
+
+      <h2>3. Mga gig ug pamatasan</h2>
+      <p>Pwede nimo gamiton ang GISUGO sa pag-post og gig, pagpangita og trabaho, ug pagkonektar sa ubang users, lakip ang bayad nga lokal nga trabaho. Ayaw pag-post o paghikay og ilegal nga trabaho, trabaho nga nagpahimulos sa bata, fraud, harassment, o listing nga naglimbong sa pikas. Pwede tangtangon sa GISUGO ang listing o i-suspend ang account nga molapas niini nga mga termino.</p>
+
+      <h2>4. Bayad</h2>
+      <p>Ang customer ug worker ang magkasabot sa presyo ug magbayad direkta sa usag usa. Ang GISUGO dili mokolekta, dili mokupot, ug dili mopadala sa bayad sa gig, dili mokuha og komisyon gikan sa gig, ug dili mokuha sa wala mabayri. Ang matag tawo responsable sa tax nga angay sa kwarta nga iyang gibayad o nadawat. Ang GISUGO dili mag-withhold ug tax ug dili mag-issue ug BIR forms.</p>
+
+      <h2>5. Verification ug kaluwasan</h2>
+      <p>Ang Face Verification kay mubo nga selfie video. Makatabang kini pagpakita nga ang account iya sa tinuod nga tawo. Dili kini background check, dili government ID check, ug dili garantiya sa kaluwasan, pagkamatinud-anon, o kalidad sa trabaho. Ikaw ang responsable sa imong kaugalingong paghukom kung magkita o mo-hire ka.</p>
+
+      <h2>6. Imong content</h2>
+      <p>Imo gihapon ang text ug litrato nga imong gi-post. Gihatagan nimo ang GISUGO og permiso nga ipakita kana nga content sa serbisyo aron molihok ang listing ug profile. Ang ngalan, logo, ug disenyo sa site sa GISUGO magpabilin sa GISUGO.</p>
+
+      <h2>7. Limitasyon</h2>
+      <p>Ang GISUGO dili mogarantiya nga mapuno ang gig, nga maayo ang trabaho, nga mabayran, o nga luwas ang pagkita.</p>
+      <p>Walay insurance ang GISUGO. Apil niini ang health insurance, accident insurance, liability coverage, ug workers' compensation. Ang GISUGO dili mobayad sa samad, kadaot sa kabtangan, nawala o nakawat nga butang, o wala mabayri nga trabaho. Ang Face Verification dili insurance. Kung gusto nimo og insurance para sa imong kaugalingon, kabtangan, o trabaho, ikaw ang mohikay niana.</p>
+
+      <h2>8. Pag-suspend sa account</h2>
+      <p>Pwede namo i-suspend o sirad-an ang account nga molapas niini nga mga termino, lakip ang fraud, abuse, o banned nga numero nga gigamit pag-usab aron magbukas og lain nga account.</p>
+      <p>Kung kinahanglan ang pagtinabangay sa imbestigasyon, pwede ibutyag sa GISUGO ang impormasyon sa account ngadto sa hustong authorities.</p>
+
+      <h2>9. Mga kausaban</h2>
+      <p>Kung usbon namo kini nga mga termino, i-update namo ang petsa sa ibabaw niini nga panid. Ang padayon nga paggamit human niana nga petsa nagpasabot nga gidawat nimo ang bag-ong mga termino.</p>
+
+      <h2>10. Kontak</h2>
+      <p>Mga pangutana bahin niini nga mga termino: gamita ang support system sa <a href="support.html">Support</a> page.</p>
+      <p>Ang privacy naa sa lain nga <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="legal-lang-content" data-lang-content="tagalog">
+      <h1>Mga Tuntunin ng Serbisyo</h1>
+      <div class="legal-updated">Huling na-update: Disyembre 19, 2026</div>
+
+      <p class="legal-intro">Ang mga tuntuning ito ay para sa paggamit ng GISUGO, isang listing board na nag-uugnay sa mga customer at worker para sa lokal na gigs. Ang GISUGO ay pinapatakbo ng Real Interface Studios LLC. Kapag gumawa ka ng account o ginamit ang site, tinatanggap mo ang mga tuntuning ito. Kung hindi ka sang-ayon, huwag gamitin ang GISUGO.</p>
+
+      <h2>1. Ano ang GISUGO</h2>
+      <p>Pinapayagan ng GISUGO ang customer na mag-post ng gig, at ang worker na mag-apply o makatanggap ng offer. Hindi customer ang GISUGO, hindi worker, at hindi kasali sa gig. Hindi employer ng worker ang GISUGO. Hindi nito pinangangasiwaan ang trabaho, hindi nagtatakda ng oras ng worker, at hindi nagpapasya kung paano gagawin ang trabaho.</p>
+      <p>Ang isang pangungusap sa site na ito ay hindi nagpapasya kung may employer-employee relationship ang customer at worker. Ayon sa labor rules ng Pilipinas, depende iyon sa aktwal na pagkakaayos at paggawa ng trabaho.</p>
+
+      <h2>2. Sino ang maaaring gumamit</h2>
+      <p>Kailangan ay 18 taong gulang ka pataas. Kailangan tama ang iyong impormasyon, at ingatan ang iyong account. Hindi maaaring gamitin ng isang tao ang account ng iba.</p>
+
+      <h2>3. Mga gig at asal</h2>
+      <p>Maaari mong gamitin ang GISUGO para mag-post ng gig, maghanap ng trabaho, at kumonekta sa ibang users, kasama ang bayad na lokal na trabaho. Huwag mag-post o mag-ayos ng ilegal na trabaho, trabahong nagsasamantala sa bata, fraud, harassment, o listing na nanlilinlang sa kabila. Maaaring tanggalin ng GISUGO ang listing o i-suspend ang account na lumalabag sa mga tuntuning ito.</p>
+
+      <h2>4. Bayad</h2>
+      <p>Ang customer at worker ang magkakasundo sa presyo at magbabayad nang direkta sa isa't isa. Hindi kinokolekta, hinahawakan, o ipinapadala ng GISUGO ang bayad ng gig, hindi kumukuha ng komisyon mula sa gig, at hindi hinahabol ang hindi nabayaran. Ang bawat tao ay responsable sa tax na naaangkop sa perang binayaran o natanggap niya. Hindi nagwi-withhold ng tax ang GISUGO at hindi nag-iisyu ng BIR forms.</p>
+
+      <h2>5. Verification at kaligtasan</h2>
+      <p>Ang Face Verification ay maikling selfie video. Nakakatulong ito upang ipakita na ang account ay sa totoong tao. Hindi ito background check, hindi government ID check, at hindi garantiya ng kaligtasan, katapatan, o kalidad ng trabaho. Ikaw ang responsable sa sarili mong paghuhusga kapag makikipagkita o magha-hire.</p>
+
+      <h2>6. Ang iyong content</h2>
+      <p>Sa iyo pa rin ang text at larawang ipo-post mo. Binibigyan mo ang GISUGO ng pahintulot na ipakita ang content na iyon sa serbisyo para gumana ang listing at profile. Ang pangalan, logo, at disenyo ng site ng GISUGO ay mananatili sa GISUGO.</p>
+
+      <h2>7. Limitasyon</h2>
+      <p>Hindi ginagarantiya ng GISUGO na mapupunan ang gig, na maayos ang trabaho, na mababayaran, o na ligtas ang pagkikita.</p>
+      <p>Walang insurance ang GISUGO. Kasama rito ang health insurance, accident insurance, liability coverage, at workers' compensation. Hindi nagbabayad ang GISUGO para sa pinsala, sira sa ari-arian, nawala o ninakaw na gamit, o hindi nabayarang trabaho. Hindi insurance ang Face Verification. Kung gusto mo ng insurance para sa sarili mo, ari-arian, o trabaho, ikaw ang mag-aayos niyon.</p>
+
+      <h2>8. Pagsuspinde ng account</h2>
+      <p>Maaari naming i-suspend o isara ang account na lumalabag sa mga tuntuning ito, kasama ang fraud, abuse, o banned na numero na ginamit ulit para magbukas ng ibang account.</p>
+      <p>Kung kailangan ang pakikipagtulungan sa isang imbestigasyon, maaaring ibunyag ng GISUGO ang impormasyon ng account sa tamang authorities.</p>
+
+      <h2>9. Mga pagbabago</h2>
+      <p>Kapag binago namin ang mga tuntuning ito, ia-update namin ang petsa sa itaas ng pahinang ito. Ang patuloy na paggamit pagkatapos ng petsang iyon ay nangangahulugang tinatanggap mo ang bagong mga tuntunin.</p>
+
+      <h2>10. Contact</h2>
+      <p>Mga tanong tungkol sa mga tuntuning ito: gamitin ang support system sa <a href="support.html">Support</a> page.</p>
+      <p>Ang privacy ay nasa hiwalay na <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
   </main>
 
   <footer class="legal-footer">
     &copy; 2026 GISUGO. All rights reserved.
   </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('#termsLangTabs .lang-tab');
+      var panels = document.querySelectorAll('.legal-lang-content');
+      var homeLink = document.getElementById('legalHomeLink');
+      var homeCopy = {
+        english: '← Back to GISUGO',
+        bisaya: '← Balik sa GISUGO',
+        tagalog: '← Bumalik sa GISUGO'
+      };
+      var htmlLang = { english: 'en', bisaya: 'ceb', tagalog: 'tl' };
+
+      function showLang(lang) {
+        tabs.forEach(function (tab) {
+          tab.classList.toggle('active', tab.getAttribute('data-lang') === lang);
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.getAttribute('data-lang-content') === lang);
+        });
+        if (homeLink) homeLink.textContent = homeCopy[lang] || homeCopy.english;
+        document.documentElement.lang = htmlLang[lang] || 'en';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          showLang(tab.getAttribute('data-lang') || 'english');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -1897,19 +1897,19 @@ const NOT_VERIFIED_LABELS = {
 const NOT_VERIFIED_COPY = {
   english: {
     visitorMessage: 'This member is not Face Verified yet.',
-    visitorDisclaimer: 'You may continue with this member. If you want more peace of mind, ask them to get Face Verified first.',
+    visitorDisclaimer: 'You may continue with this member. Face Verification is a selfie video, not a guarantee of safety. If you want more peace of mind, ask them to get Face Verified first.',
     ownerMessage: 'You are not Face Verified yet.',
     ownerDisclaimer: 'You can continue using GISUGO while unverified. Get Face Verified anytime when you are ready.'
   },
   bisaya: {
     visitorMessage: 'Kining member wala pa ma Face Verified.',
-    visitorDisclaimer: 'Pwede ra ka mopadayon. Kung gusto kag dugang kasiguruhan, pwede nimo sila hangyuon nga magpa Face Verified una.',
+    visitorDisclaimer: 'Pwede ra ka mopadayon. Ang Face Verification kay selfie video, dili garantiya sa kaluwasan. Kung gusto kag dugang kasiguruhan, pwede nimo sila hangyuon nga magpa Face Verified una.',
     ownerMessage: 'Wala pa ka ma Face Verified.',
     ownerDisclaimer: 'Pwede gihapon ka mogamit sa GISUGO bisan unverified pa. Pa Face Verify kung ready na ka.'
   },
   tagalog: {
     visitorMessage: 'Hindi pa Face Verified ang member na ito.',
-    visitorDisclaimer: 'Pwede ka pa ring magpatuloy. Kung gusto mo ng dagdag na confidence, puwede mong hilingin na magpa Face Verified muna sila.',
+    visitorDisclaimer: 'Pwede ka pa ring magpatuloy. Ang Face Verification ay selfie video, hindi garantiya ng kaligtasan. Kung gusto mo ng dagdag na confidence, puwede mong hilingin na magpa Face Verified muna sila.',
     ownerMessage: 'Hindi ka pa Face Verified.',
     ownerDisclaimer: 'Pwede ka pa ring gumamit ng GISUGO kahit unverified pa. Magpa Face Verify kapag handa ka na.'
   }

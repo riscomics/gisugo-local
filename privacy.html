@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a202c">
-  <meta name="description" content="GISUGO Privacy Policy — how we collect, use, share, and protect your information, including data from Facebook Login and how to delete your data.">
+  <meta name="description" content="GISUGO Privacy Policy — how we collect, use, share, and protect your information, and how to ask us to delete your data.">
   <title>Privacy Policy — GISUGO</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,8 +48,51 @@
     .privacy-container {
       max-width: 820px;
       margin: 0 auto;
-      padding-top: 32px;
+      padding-top: 24px;
     }
+
+    .disclaimer-lang-tabs {
+      display: flex;
+      gap: clamp(6px, 1.5vw, 8px);
+      margin-bottom: 24px;
+      padding: clamp(6px, 1.5vw, 8px);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: clamp(10px, 2.5vw, 14px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .lang-tab {
+      flex: 1;
+      padding: clamp(12px, 3vw, 16px) clamp(8px, 2vw, 12px);
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: clamp(8px, 2vw, 10px);
+      color: #94a3b8;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(0.8rem, 2.3vw, 0.9rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .lang-tab:hover {
+      background: rgba(51, 65, 85, 0.8);
+      border-color: rgba(148, 163, 184, 0.4);
+      color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .lang-tab.active {
+      background: linear-gradient(135deg, rgba(72, 187, 120, 0.25), rgba(52, 211, 153, 0.15));
+      border-color: rgba(72, 187, 120, 0.5);
+      color: #6ee7b7;
+      box-shadow: 0 4px 12px rgba(72, 187, 120, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .privacy-lang-content { display: none; }
+    .privacy-lang-content.active { display: block; }
 
     .privacy-container h1 {
       font-size: 2rem;
@@ -84,14 +127,6 @@
 
     .privacy-container a { color: #93c5fd; }
 
-    .privacy-callout {
-      background: #1f2937;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-top: 12px;
-    }
-
     .privacy-footer {
       max-width: 820px;
       margin: 48px auto 0;
@@ -106,90 +141,269 @@
 <body>
   <div class="privacy-topbar">
     <a class="privacy-brand" href="index.html">GISUGO</a>
-    <a class="privacy-home-link" href="index.html">← Back to GISUGO</a>
+    <a class="privacy-home-link" href="index.html" id="privacyHomeLink">← Back to GISUGO</a>
   </div>
 
   <main class="privacy-container">
-    <h1>Privacy Policy</h1>
-    <div class="privacy-updated">Last updated: July 8, 2026</div>
-
-    <p class="privacy-intro">GISUGO ("we", "us", or "our") operates the GISUGO platform, which connects customers with workers for local gigs and services. This Privacy Policy explains what information we collect, how we use it, how we share it, and the choices you have. By using GISUGO, you agree to the practices described below.</p>
-
-    <h2>1. Information We Collect</h2>
-    <p>We collect information you provide directly to us, including:</p>
-    <ul>
-      <li>Name, email address, and phone number</li>
-      <li>Profile photo and personal information</li>
-      <li>Education level and work experience</li>
-      <li>Social media profile links (optional)</li>
-      <li>Job postings and application information</li>
-      <li>Chat and messaging data</li>
-      <li>General location, requested once at account creation with your permission (see Section 2A)</li>
-      <li>IP address and basic device/technical information, collected automatically for account security</li>
-    </ul>
-
-    <h2>2. Information From Facebook and Google Login</h2>
-    <p>When you sign in with Facebook or Google, we receive basic profile information from that provider, which may include your name, email address, and profile picture, as permitted by you during sign-in. We use this information only to create and operate your GISUGO account. We do not post to your social accounts, and we do not access your contacts or friends lists.</p>
-
-    <h2>2A. Location Information</h2>
-    <p>When you create an account, we ask for permission to access your device's general location. This is optional — you can decline, and you can also enable or disable it later from your profile settings. We use it for accuracy in local listings feeds and to understand where our community is growing. Your precise location is never shown on your public profile or visible to other users.</p>
-
-    <h2>3. How We Use Your Information</h2>
-    <p>We use collected information to:</p>
-    <ul>
-      <li>Create and manage your account</li>
-      <li>Connect customers with workers</li>
-      <li>Process job applications and hiring</li>
-      <li>Enable communication between users</li>
-      <li>Improve our platform and services</li>
-      <li>Send notifications and updates</li>
-      <li>Verify user identities</li>
-      <li>Protect the platform and our community by detecting fraud, spam, and abuse (e.g. banned users creating new accounts)</li>
-    </ul>
-
-    <h2>4. Information Sharing</h2>
-    <p>Your profile information (such as your name, photo, and the details you choose to display) is visible to other users on the platform so that customers and workers can connect. We do not sell your personal information to third parties.</p>
-
-    <h2>5. Data Security</h2>
-    <p>We implement reasonable security measures to protect your information. However, no method of transmission over the internet or method of electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
-
-    <h2>6. Firebase and Third-Party Services</h2>
-    <p>We use Google Firebase for authentication, database, and file storage. Your data is stored securely and is subject to <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's privacy policies</a>.</p>
-
-    <h2>7. Cookies and Tracking</h2>
-    <p>We use cookies and similar technologies to keep you signed in, remember your preferences, and analyze how the platform is used so we can improve it.</p>
-
-    <h2>8. Your Rights</h2>
-    <p>You have the right to:</p>
-    <ul>
-      <li>Access your personal information</li>
-      <li>Update or correct your information</li>
-      <li>Delete your account and associated data</li>
-      <li>Opt out of non-essential communications</li>
-    </ul>
-
-    <h2>9. Data Deletion</h2>
-    <p>You can request deletion of your account and personal data at any time. There are two ways to do this:</p>
-    <div class="privacy-callout">
-      <ul>
-        <li><strong>In the app:</strong> Open your Profile → Account settings and choose to delete your account. This removes your profile and associated personal data from our systems.</li>
-        <li><strong>By email:</strong> Send a deletion request to <a href="mailto:contact@realinterfacestudios.com">contact@realinterfacestudios.com</a> from the email address on your account. We will process verified requests within 30 days.</li>
-      </ul>
+    <div class="disclaimer-lang-tabs" id="privacyLangTabs">
+      <button class="lang-tab active" data-lang="english" type="button">English</button>
+      <button class="lang-tab" data-lang="bisaya" type="button">Bisaya</button>
+      <button class="lang-tab" data-lang="tagalog" type="button">Tagalog</button>
     </div>
-    <p>If you signed in using Facebook, you may also remove GISUGO from your Facebook account under <em>Settings → Apps and Websites</em>. To delete the data GISUGO holds, please use one of the methods above.</p>
 
-    <h2>10. Children's Privacy</h2>
-    <p>GISUGO is not intended for users under 18 years of age. We do not knowingly collect information from children. If you believe a child has provided us with personal information, please contact us so we can remove it.</p>
+    <div class="privacy-lang-content active" data-lang-content="english">
+      <h1>Privacy Policy</h1>
+      <div class="privacy-updated">Last updated: December 19, 2026</div>
 
-    <h2>11. Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top of this page. Continued use of the platform after changes take effect constitutes acceptance of the updated policy.</p>
+      <p class="privacy-intro">GISUGO connects customers and workers for local gigs. This notice explains what personal information we collect, why we use it, who can see it, and the choices you have. It is written for people using GISUGO in the Philippines. Reading this notice is not the same as giving consent for every use. Where we ask for permission, such as location or notifications, you can decline.</p>
 
-    <h2>12. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy or your data, contact us at <a href="mailto:contact@realinterfacestudios.com">contact@realinterfacestudios.com</a>.</p>
+      <h2>1. Who we are</h2>
+      <p>GISUGO is the service named on this site. GISUGO is operated by Real Interface Studios LLC. For privacy questions or requests, use the support system on the <a href="support.html">Support</a> page.</p>
+
+      <h2>2. Who this is for</h2>
+      <p>GISUGO is for adults 18 and older. We ask for your date of birth to enforce that. It is not for children.</p>
+
+      <h2>3. What we collect</h2>
+      <ul>
+        <li>Account details: name, phone number, password sign-in, and date of birth. If you sign in with Google or Facebook, that provider may also give us a name, email address, and profile photo, as you allow at sign-in.</li>
+        <li>Profile details you choose to add: photo, introduction, optional education, optional social links, ratings, and review counts.</li>
+        <li>Gig activity: listings, photos, applications, hire decisions, short void or resign notes, and reviews.</li>
+        <li>Face verification: a short selfie video and a still image from it, used to confirm a real person before posting or applying.</li>
+        <li>Location: if you allow it, the phone reports a map pin once at signup. You can decline, and you can share or stop sharing later in Edit Profile. We classify that pin as a Philippine region or a country, and we use the region for accuracy in local listings and community insights. The pin itself is not shown to other users.</li>
+        <li>Address text you type on a gig, such as pickup or delivery notes. That text is part of the listing.</li>
+        <li>Support messages, reports, dispute reports, and alert notices.</li>
+        <li>A push notification token, only if you allow notifications.</li>
+        <li>IP address and basic device information, used for account security.</li>
+        <li>Page-use information from Google Analytics, when that measurement tag loads.</li>
+      </ul>
+      <p>GISUGO does not collect card numbers or GCash login details. Users pay each other directly. GISUGO does not take a cut and does not run a checkout. There is no public in-app chat room at launch.</p>
+
+      <h2>4. What other people can see</h2>
+      <p>Other people can see the profile details the profile screen shows, including name, photo, introduction, ratings, and reviews. They can also see gig text and photos you post. Date of birth and education are not shown on the profile screen. A phone number is not shown on the public profile. The other person on a gig can receive it only when one of you uses Direct Contact on a gig you are both part of. The signup map pin, the IP address, and the face video are not shown on the public profile.</p>
+
+      <h2>5. What we use it for</h2>
+      <ul>
+        <li>To create and run your account, listings, applications, and hiring.</li>
+        <li>To let the two people on a gig reach each other, including Direct Contact when that is used.</li>
+        <li>To send alerts you opted into.</li>
+        <li>To run the face check before posting or applying.</li>
+        <li>To detect fraud, spam, and banned people trying to open another account.</li>
+        <li>To understand which regions the community is in, and for accuracy in local listings.</li>
+      </ul>
+
+      <h2>6. What we do not do</h2>
+      <p>We do not sell personal information. We do not post to your Facebook or Google account. We do not read your contacts or friend lists.</p>
+
+      <h2>7. Who we share it with</h2>
+      <ul>
+        <li>The other person on a gig, as section 4 describes.</li>
+        <li>Google, which hosts sign-in, the database, file storage, notifications, and analytics. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's privacy information</a>.</li>
+        <li>Facebook or Google, only if you chose that sign-in.</li>
+        <li>GISUGO staff, for reports, disputes, verification, and bans.</li>
+      </ul>
+      <p>Cloud functions for this service run in Singapore. We do not claim that every copy of the data stays in the Philippines.</p>
+
+      <h2>8. How long we keep it</h2>
+      <p>We keep account information while the account is open. After a verified deletion request, we aim to delete the account data within 30 days. Some records may remain where other people rely on them or where safety requires it: a completed gig or a review, with the name removed where that is possible; a banned phone on the ban list; and an open safety or dispute record.</p>
+
+      <h2>9. Your choices and rights</h2>
+      <p>You can edit your profile, turn notification types off, and decline or turn off location sharing. Under the Data Privacy Act of 2012, you may ask to be informed, to access your personal information, to correct it, to object to certain processing, and to ask for deletion or blocking where the law allows.</p>
+      <p>To ask us to delete your account and personal data, use the support system on the <a href="support.html">Support</a> page. There is no delete button in Account Settings. If you signed in with Facebook, removing GISUGO under Facebook Settings → Apps and Websites does not by itself delete the data GISUGO holds. The Support request does.</p>
+      <p>If you have a privacy concern, contact us first through Support. You may also contact the National Privacy Commission. Information is on <a href="https://privacy.gov.ph/" target="_blank" rel="noopener">privacy.gov.ph</a>.</p>
+
+      <h2>10. Security</h2>
+      <p>We take reasonable care to protect personal information. No method of transmission or storage is completely secure.</p>
+
+      <h2>11. Cookies and similar tools</h2>
+      <p>We use cookies and similar tools to keep you signed in, remember preferences, and understand how the site is used.</p>
+
+      <h2>12. Changes</h2>
+      <p>When we change this notice, we update the date at the top of this page.</p>
+
+      <h2>13. Contact</h2>
+      <p>Use the support system on the <a href="support.html">Support</a> page.</p>
+    </div>
+
+    <div class="privacy-lang-content" data-lang-content="bisaya">
+      <h1>Patakaran sa Privacy</h1>
+      <div class="privacy-updated">Katapusang gi-update: Disyembre 19, 2026</div>
+
+      <p class="privacy-intro">Ang GISUGO nagkonektar sa customers ug workers para sa lokal nga gigs. Kini nga pahibalo nagpasabot kung unsa nga personal nga impormasyon ang among gikolekta, ngano among gigamit, kinsa ang makakita, ug unsa ang imong mga pagpili. Gisulat kini para sa mga tawo nga naggamit sa GISUGO sa Pilipinas. Ang pagbasa niini nga pahibalo dili pareho sa paghatag og consent sa tanang paggamit. Kung mangayo mi og permiso, sama sa location o notifications, pwede ka modumili.</p>
+
+      <h2>1. Kinsa mi</h2>
+      <p>Ang GISUGO mao ang serbisyo nga ginganlan niini nga site. Ang GISUGO gipadagan sa Real Interface Studios LLC. Para sa mga pangutana o hangyo bahin sa privacy, gamita ang support system sa <a href="support.html">Support</a> page.</p>
+
+      <h2>2. Para kang kinsa kini</h2>
+      <p>Ang GISUGO para sa mga hamtong nga 18 anyos pataas. Mangayo mi sa imong petsa sa pagkatawo aron mapatuman kana. Dili kini para sa mga bata.</p>
+
+      <h2>3. Unsa ang among gikolekta</h2>
+      <ul>
+        <li>Detalye sa account: ngalan, numero sa telepono, password sign-in, ug petsa sa pagkatawo. Kung mo-sign in ka gamit ang Google o Facebook, mahimong mohatag usab kana nga provider og ngalan, email address, ug profile photo, sumala sa imong gitugot sa sign-in.</li>
+        <li>Detalye sa profile nga imong gidugang: litrato, introduksyon, optional nga edukasyon, optional nga social links, ratings, ug ihap sa reviews.</li>
+        <li>Kalihokan sa gig: listings, litrato, applications, desisyon sa pag-hire, mubo nga void o resign notes, ug reviews.</li>
+        <li>Face verification: mubo nga selfie video ug still image gikan niini, gigamit aron kumpirmahon nga tinuod nga tawo sa dili pa mag-post o mag-apply.</li>
+        <li>Location: kung motugot ka, ang telepono magreport og map pin kausa sa signup. Pwede ka modumili, ug pwede nimo i-share o hunongon unya sa Edit Profile. Among i-classify kana nga pin isip Philippine region o nasud, ug among gamiton ang rehiyon para sa accuracy sa local listings ug community insights. Ang pin mismo dili ipakita sa ubang users.</li>
+        <li>Address text nga imong gi-type sa gig, sama sa pickup o delivery notes. Kabahin kana sa listing.</li>
+        <li>Support messages, reports, dispute reports, ug alert notices.</li>
+        <li>Push notification token, kung motugot ka lang sa notifications.</li>
+        <li>IP address ug batakang impormasyon sa device, gigamit para sa seguridad sa account.</li>
+        <li>Impormasyon sa paggamit sa panid gikan sa Google Analytics, kung mo-load kana nga measurement tag.</li>
+      </ul>
+      <p>Ang GISUGO dili mokolekta og card numbers o GCash login details. Ang users magbayad direkta sa usag usa. Ang GISUGO dili mokuha og cut ug walay checkout. Walay public in-app chat room sa launch.</p>
+
+      <h2>4. Unsa ang makita sa ubang tawo</h2>
+      <p>Makita sa ubang tawo ang detalye sa profile nga gipakita sa profile screen, lakip ang ngalan, litrato, introduksyon, ratings, ug reviews. Makita usab nila ang gig text ug litrato nga imong gi-post. Ang petsa sa pagkatawo ug edukasyon dili ipakita sa profile screen. Ang numero sa telepono dili ipakita sa public profile. Ang pikas nga tawo sa gig makadawat niini kung ang usa ninyo mogamit og Direct Contact sa gig nga apil mong duha. Ang signup map pin, ang IP address, ug ang face video dili ipakita sa public profile.</p>
+
+      <h2>5. Unsa among gigamitan niini</h2>
+      <ul>
+        <li>Aron mahimo ug mapadagan ang imong account, listings, applications, ug hiring.</li>
+        <li>Aron ang duha ka tawo sa gig magkakontak, lakip ang Direct Contact kung gigamit kana.</li>
+        <li>Aron ipadala ang alerts nga imong gi-opt in.</li>
+        <li>Aron mapadagan ang face check sa dili pa mag-post o mag-apply.</li>
+        <li>Aron makit-an ang fraud, spam, ug banned nga tawo nga mosulay pag-abli og lain nga account.</li>
+        <li>Aron masabtan kung asa nga rehiyon ang community, ug para sa accuracy sa local listings.</li>
+      </ul>
+
+      <h2>6. Unsa ang dili namo buhaton</h2>
+      <p>Dili namo ibaligya ang personal nga impormasyon. Dili mi mag-post sa imong Facebook o Google account. Dili namo basahon ang imong contacts o friend lists.</p>
+
+      <h2>7. Kang kinsa namo kini i-share</h2>
+      <ul>
+        <li>Ang pikas nga tawo sa gig, sumala sa seksyon 4.</li>
+        <li>Google, nga nag-host sa sign-in, database, file storage, notifications, ug analytics. Tan-awa ang <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy information sa Google</a>.</li>
+        <li>Facebook o Google, kung ikaw ang mipili niana nga sign-in.</li>
+        <li>Staff sa GISUGO, para sa reports, disputes, verification, ug bans.</li>
+      </ul>
+      <p>Ang cloud functions niini nga serbisyo nagdagan sa Singapore. Dili namo i-angkon nga ang tanang kopya sa data magpabilin sa Pilipinas.</p>
+
+      <h2>8. Unsa kadugay namo kini tipigan</h2>
+      <p>Among tipigan ang impormasyon sa account samtang abli ang account. Human sa verified deletion request, among tumong nga papason ang data sa account sulod sa 30 ka adlaw. Ang ubang records mahimong magpabilin kung ang ubang tawo nagsalig niini o kung kinahanglan sa kaluwasan: nahuman nga gig o review, nga tangtangon ang ngalan kung mahimo; banned nga numero sa ban list; ug abli nga safety o dispute record.</p>
+
+      <h2>9. Imong mga pagpili ug katungod</h2>
+      <p>Pwede nimo i-edit ang imong profile, i-off ang klase sa notification, ug modumili o i-off ang location sharing. Ubos sa Data Privacy Act of 2012, pwede ka mangayo nga mahibaloan, ma-access ang imong personal nga impormasyon, matul-id kini, mosupak sa pipila ka processing, ug mangayo og deletion o blocking kung gitugot sa balaod.</p>
+      <p>Aron mangayo nga papason ang imong account ug personal data, gamita ang support system sa <a href="support.html">Support</a> page. Walay delete button sa Account Settings. Kung nag-sign in ka gamit ang Facebook, ang pagtangtang sa GISUGO sa Facebook Settings → Apps and Websites dili dayon magpapas sa data nga gitipigan sa GISUGO. Ang Support request ang magbuhat niana.</p>
+      <p>Kung naa kay kabalaka sa privacy, kontaka una mi pinaagi sa Support. Pwede ka usab mokontak sa National Privacy Commission. Ang impormasyon naa sa <a href="https://privacy.gov.ph/" target="_blank" rel="noopener">privacy.gov.ph</a>.</p>
+
+      <h2>10. Seguridad</h2>
+      <p>Nag-amping mi og makatarunganon aron mapanalipdan ang personal nga impormasyon. Walay pamaagi sa transmission o storage nga hingpit nga luwas.</p>
+
+      <h2>11. Cookies ug susamang himan</h2>
+      <p>Naggamit mi og cookies ug susamang himan aron magpabilin kang naka-sign in, mahinumdoman ang preferences, ug masabtan kung giunsa paggamit ang site.</p>
+
+      <h2>12. Mga kausaban</h2>
+      <p>Kung usbon namo kini nga pahibalo, i-update namo ang petsa sa ibabaw niini nga panid.</p>
+
+      <h2>13. Kontak</h2>
+      <p>Gamita ang support system sa <a href="support.html">Support</a> page.</p>
+    </div>
+
+    <div class="privacy-lang-content" data-lang-content="tagalog">
+      <h1>Patakaran sa Privacy</h1>
+      <div class="privacy-updated">Huling na-update: Disyembre 19, 2026</div>
+
+      <p class="privacy-intro">Iniuugnay ng GISUGO ang mga customer at worker para sa lokal na gigs. Ipinaliliwanag ng paalalang ito kung anong personal na impormasyon ang kinokolekta namin, bakit namin ito ginagamit, sino ang maaaring makakita, at ano ang mga pagpipilian mo. Isinulat ito para sa mga taong gumagamit ng GISUGO sa Pilipinas. Ang pagbasa ng paalalang ito ay hindi katumbas ng pagbibigay ng consent sa bawat paggamit. Kapag humingi kami ng pahintulot, tulad ng location o notifications, maaari kang tumanggi.</p>
+
+      <h2>1. Sino kami</h2>
+      <p>Ang GISUGO ang serbisyong pinangalanan sa site na ito. Ang GISUGO ay pinapatakbo ng Real Interface Studios LLC. Para sa mga tanong o kahilingan tungkol sa privacy, gamitin ang support system sa <a href="support.html">Support</a> page.</p>
+
+      <h2>2. Para kanino ito</h2>
+      <p>Ang GISUGO ay para sa mga nasa hustong gulang na 18 pataas. Hinihingi namin ang iyong petsa ng kapanganakan para ipatupad iyon. Hindi ito para sa mga bata.</p>
+
+      <h2>3. Ano ang kinokolekta namin</h2>
+      <ul>
+        <li>Detalye ng account: pangalan, numero ng telepono, password sign-in, at petsa ng kapanganakan. Kung mag-sign in ka gamit ang Google o Facebook, maaaring magbigay din ang provider na iyon ng pangalan, email address, at profile photo, ayon sa pinayagan mo sa sign-in.</li>
+        <li>Detalye ng profile na idinagdag mo: larawan, introduksyon, opsyonal na edukasyon, opsyonal na social links, ratings, at bilang ng reviews.</li>
+        <li>Aktibidad sa gig: listings, larawan, applications, desisyon sa pag-hire, maiikling void o resign notes, at reviews.</li>
+        <li>Face verification: maikling selfie video at still image mula rito, ginagamit para kumpirmahin na totoong tao bago mag-post o mag-apply.</li>
+        <li>Location: kung papayag ka, mag-uulat ang telepono ng map pin nang isang beses sa signup. Maaari kang tumanggi, at maaari mong i-share o itigil ito mamaya sa Edit Profile. Ikinakategorya namin ang pin na iyon bilang rehiyon sa Pilipinas o bansa, at ginagamit namin ang rehiyon para sa accuracy ng local listings at community insights. Ang pin mismo ay hindi ipinapakita sa ibang users.</li>
+        <li>Address text na tina-type mo sa gig, tulad ng pickup o delivery notes. Bahagi iyon ng listing.</li>
+        <li>Support messages, reports, dispute reports, at alert notices.</li>
+        <li>Push notification token, kung papayag ka lang sa notifications.</li>
+        <li>IP address at pangunahing impormasyon ng device, ginagamit para sa seguridad ng account.</li>
+        <li>Impormasyon sa paggamit ng pahina mula sa Google Analytics, kapag nag-load ang measurement tag na iyon.</li>
+      </ul>
+      <p>Hindi kinokolekta ng GISUGO ang card numbers o GCash login details. Diretsong nagbabayad ang users sa isa't isa. Hindi kumukuha ng cut ang GISUGO at walang checkout. Walang public in-app chat room sa launch.</p>
+
+      <h2>4. Ano ang nakikita ng ibang tao</h2>
+      <p>Nakikita ng ibang tao ang detalye ng profile na ipinapakita ng profile screen, kasama ang pangalan, larawan, introduksyon, ratings, at reviews. Nakikita rin nila ang gig text at larawang ipo-post mo. Hindi ipinapakita sa profile screen ang petsa ng kapanganakan at edukasyon. Hindi ipinapakita sa public profile ang numero ng telepono. Maaaring matanggap ito ng kabilang tao sa gig kapag ginamit ng isa sa inyo ang Direct Contact sa gig na kasali kayong dalawa. Hindi ipinapakita sa public profile ang signup map pin, ang IP address, at ang face video.</p>
+
+      <h2>5. Saan namin ito ginagamit</h2>
+      <ul>
+        <li>Para gawin at patakbuhin ang iyong account, listings, applications, at hiring.</li>
+        <li>Para magkaugnayan ang dalawang tao sa gig, kasama ang Direct Contact kapag ginamit iyon.</li>
+        <li>Para ipadala ang alerts na in-opt in mo.</li>
+        <li>Para patakbuhin ang face check bago mag-post o mag-apply.</li>
+        <li>Para matukoy ang fraud, spam, at banned na taong sumusubok magbukas ng ibang account.</li>
+        <li>Para malaman kung saang rehiyon ang community, at para sa accuracy ng local listings.</li>
+      </ul>
+
+      <h2>6. Ano ang hindi namin ginagawa</h2>
+      <p>Hindi namin ibinebenta ang personal na impormasyon. Hindi kami nagpo-post sa iyong Facebook o Google account. Hindi namin binabasa ang iyong contacts o friend lists.</p>
+
+      <h2>7. Kanino namin ito ibinabahagi</h2>
+      <ul>
+        <li>Ang kabilang tao sa gig, ayon sa seksyon 4.</li>
+        <li>Google, na nagho-host ng sign-in, database, file storage, notifications, at analytics. Tingnan ang <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy information ng Google</a>.</li>
+        <li>Facebook o Google, kung ikaw ang pumili ng sign-in na iyon.</li>
+        <li>Staff ng GISUGO, para sa reports, disputes, verification, at bans.</li>
+      </ul>
+      <p>Ang cloud functions ng serbisyong ito ay tumatakbo sa Singapore. Hindi namin inaangkin na nananatili sa Pilipinas ang bawat kopya ng data.</p>
+
+      <h2>8. Gaano katagal namin ito itinatago</h2>
+      <p>Itinatago namin ang impormasyon ng account habang bukas ang account. Pagkatapos ng verified deletion request, layunin naming burahin ang data ng account sa loob ng 30 araw. Maaaring manatili ang ilang records kung umaasa rito ang ibang tao o kung kailangan ito para sa kaligtasan: tapos na gig o review, na tatanggalin ang pangalan kung maaari; banned na numero sa ban list; at bukas na safety o dispute record.</p>
+
+      <h2>9. Ang iyong mga pagpipilian at karapatan</h2>
+      <p>Maaari mong i-edit ang iyong profile, i-off ang uri ng notification, at tumanggi o i-off ang location sharing. Sa ilalim ng Data Privacy Act of 2012, maaari kang humiling na malaman, ma-access ang iyong personal na impormasyon, maitama ito, tumutol sa ilang processing, at humiling ng deletion o blocking kung pinapayagan ng batas.</p>
+      <p>Para hilinging burahin ang iyong account at personal data, gamitin ang support system sa <a href="support.html">Support</a> page. Walang delete button sa Account Settings. Kung nag-sign in ka gamit ang Facebook, ang pagtanggal ng GISUGO sa Facebook Settings → Apps and Websites ay hindi agad magbubura ng data na hawak ng GISUGO. Ang Support request ang gagawa niyon.</p>
+      <p>Kung may alalahanin ka sa privacy, kontakin muna kami sa Support. Maaari ka ring makipag-ugnayan sa National Privacy Commission. Ang impormasyon ay nasa <a href="https://privacy.gov.ph/" target="_blank" rel="noopener">privacy.gov.ph</a>.</p>
+
+      <h2>10. Seguridad</h2>
+      <p>Nag-iingat kami nang makatwiran para protektahan ang personal na impormasyon. Walang paraan ng transmission o storage na ganap na ligtas.</p>
+
+      <h2>11. Cookies at katulad na tools</h2>
+      <p>Gumagamit kami ng cookies at katulad na tools para manatili kang naka-sign in, tandaan ang preferences, at maunawaan kung paano ginagamit ang site.</p>
+
+      <h2>12. Mga pagbabago</h2>
+      <p>Kapag binago namin ang paalalang ito, ia-update namin ang petsa sa itaas ng pahinang ito.</p>
+
+      <h2>13. Contact</h2>
+      <p>Gamitin ang support system sa <a href="support.html">Support</a> page.</p>
+    </div>
   </main>
 
   <footer class="privacy-footer">
     &copy; 2026 GISUGO. All rights reserved.
   </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('#privacyLangTabs .lang-tab');
+      var panels = document.querySelectorAll('.privacy-lang-content');
+      var homeLink = document.getElementById('privacyHomeLink');
+      var homeCopy = {
+        english: '← Back to GISUGO',
+        bisaya: '← Balik sa GISUGO',
+        tagalog: '← Bumalik sa GISUGO'
+      };
+      var htmlLang = { english: 'en', bisaya: 'ceb', tagalog: 'tl' };
+
+      function showLang(lang) {
+        tabs.forEach(function (tab) {
+          tab.classList.toggle('active', tab.getAttribute('data-lang') === lang);
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.getAttribute('data-lang-content') === lang);
+        });
+        if (homeLink) homeLink.textContent = homeCopy[lang] || homeCopy.english;
+        document.documentElement.lang = htmlLang[lang] || 'en';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          showLang(tab.getAttribute('data-lang') || 'english');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

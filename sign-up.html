@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account - GISUGO</title>
   <link rel="icon" type="image/png" href="public/images/Gisugo-icon.png">
-  <link rel="stylesheet" href="public/css/sign-up.css?v=6">
+  <link rel="stylesheet" href="public/css/sign-up.css?v=6.1">
   <style>
     /* ===== GISUGO SIGN-UP PAGE THEME OVERRIDE ===== */
     
@@ -787,6 +787,7 @@
       left: 0;
       width: 100%;
       height: 100%;
+      box-sizing: border-box;
       background: rgba(0, 0, 0, 0.85);
       display: none;
       z-index: 10000;
@@ -804,9 +805,11 @@
       background: linear-gradient(160deg, #2d3748 0%, #1f2937 100%);
       border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: 16px;
-      max-width: 700px;
+      max-width: 760px;
       width: 100%;
-      max-height: 90vh;
+      box-sizing: border-box;
+      height: 92vh;
+      max-height: 92vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -853,14 +856,66 @@
       color: #ef4444;
     }
     
+    .terms-modal-lang-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 16px 0;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      flex-shrink: 0;
+    }
+
+    .terms-modal-lang-tab {
+      flex: 1;
+      padding: 10px 8px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      color: #94a3b8;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .terms-modal-lang-tab.active {
+      background: linear-gradient(135deg, rgba(72, 187, 120, 0.25), rgba(52, 211, 153, 0.15));
+      border-color: rgba(72, 187, 120, 0.5);
+      color: #6ee7b7;
+    }
+
     .terms-modal-body {
       padding: 24px;
       overflow-y: auto;
+      flex: 1;
+      min-height: 0;
       color: #e5e7eb;
       line-height: 1.7;
       font-family: Arial, sans-serif;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .signup-legal-panel { display: none; }
+    .signup-legal-panel.active { display: block; }
+
+    .terms-modal-body h1 {
+      color: #f9fafb;
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+    }
+
+    .terms-modal-body .legal-updated,
+    .terms-modal-body .privacy-updated {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
     
+    .terms-modal-body h2,
     .terms-modal-body h3 {
       color: #10b981;
       font-size: 1.15rem;
@@ -869,9 +924,12 @@
       margin-bottom: 12px;
     }
     
+    .terms-modal-body h2:first-child,
     .terms-modal-body h3:first-child {
       margin-top: 0;
     }
+
+    .terms-modal-body a { color: #93c5fd; }
     
     .terms-modal-body p {
       margin: 12px 0;
@@ -888,45 +946,71 @@
       color: #d1d5db;
     }
     
-    /* Scrollbar styling for modal body */
     .terms-modal-body::-webkit-scrollbar {
-      width: 8px;
-    }
-    
-    .terms-modal-body::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 4px;
-    }
-    
-    .terms-modal-body::-webkit-scrollbar-thumb {
-      background: rgba(16, 185, 129, 0.3);
-      border-radius: 4px;
-    }
-    
-    .terms-modal-body::-webkit-scrollbar-thumb:hover {
-      background: rgba(16, 185, 129, 0.5);
+      width: 0;
+      height: 0;
+      display: none;
     }
     
     /* Mobile responsive */
     @media (max-width: 600px) {
+      .terms-modal-overlay {
+        padding: 12px;
+      }
+
       .terms-modal-content {
-        max-height: 85vh;
+        width: 100%;
+        max-width: 100%;
+        height: 94vh;
+        height: 94dvh;
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: 12px;
       }
       
       .terms-modal-header {
-        padding: 16px 18px;
+        padding: 14px 14px;
       }
       
       .terms-modal-header h2 {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
+      }
+
+      .terms-modal-lang-tabs {
+        margin: 10px 12px 0;
+        gap: 6px;
+      }
+
+      .terms-modal-lang-tab {
+        padding: 9px 6px;
+        font-size: 0.8rem;
       }
       
       .terms-modal-body {
-        padding: 18px;
+        padding: 16px 14px;
       }
       
+      .terms-modal-body h2,
       .terms-modal-body h3 {
         font-size: 1.05rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .terms-modal-overlay {
+        padding: 8px;
+      }
+
+      .terms-modal-header {
+        padding: 12px;
+      }
+
+      .terms-modal-lang-tabs {
+        margin: 8px 8px 0;
+      }
+
+      .terms-modal-body {
+        padding: 14px 12px;
       }
     }
   </style>
@@ -1084,7 +1168,7 @@
 
         <!-- Date of Birth (required — 18+) -->
         <div class="form-group">
-          <label for="dateOfBirth" class="form-label" data-i18n="dobLabel">Date of Birth (Private Only - Not Visible To Public) *</label>
+          <label for="dateOfBirth" class="form-label" data-i18n="dobLabel">Date of Birth (Not shown on your public profile) *</label>
           <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-input" autocomplete="off" required>
           <div class="form-error" id="dateOfBirthError"></div>
         </div>
@@ -1096,7 +1180,7 @@
 
         <!-- Education Level -->
         <div class="form-group">
-          <label for="educationLevel" class="form-label" data-i18n="educationLabel">Education Level (Private Only - Not Visible To Public)</label>
+          <label for="educationLevel" class="form-label" data-i18n="educationLabel">Education Level (Not shown on your public profile)</label>
           <select id="educationLevel" name="educationLevel" class="form-select" autocomplete="off">
             <option value="">Select your education level</option>
             <option value="No-High-School">No High School</option>
@@ -1228,43 +1312,16 @@
   <div class="terms-modal-overlay" id="termsOfServiceModal">
     <div class="terms-modal-content">
       <div class="terms-modal-header">
-        <h2>Terms of Service</h2>
+        <h2 id="termsOfServiceTitle">Terms of Service</h2>
         <button class="terms-modal-close" id="termsOfServiceClose">✕</button>
       </div>
-      <div class="terms-modal-body">
-        <h3>1. Acceptance of Terms</h3>
-        <p>By accessing and using GISUGO, you accept and agree to be bound by the terms and provision of this agreement.</p>
-        
-        <h3>2. Use License</h3>
-        <p>Permission is granted to temporarily use GISUGO for personal, non-commercial transitory viewing and job searching purposes only.</p>
-        
-        <h3>3. User Responsibilities</h3>
-        <p>Users must:</p>
-        <ul>
-          <li>Provide accurate and truthful information</li>
-          <li>Maintain the confidentiality of their account</li>
-          <li>Not engage in fraudulent activities</li>
-          <li>Respect other users and maintain professional conduct</li>
-          <li>Complete agreed-upon work or payment obligations</li>
-        </ul>
-        
-        <h3>4. Payment Terms</h3>
-        <p>GISUGO facilitates connections between customers and workers. Payment terms are agreed upon between parties. GISUGO is not responsible for payment disputes.</p>
-        
-        <h3>5. Account Termination</h3>
-        <p>We reserve the right to terminate or suspend accounts that violate these terms without prior notice.</p>
-        
-        <h3>6. Limitation of Liability</h3>
-        <p>GISUGO acts as a platform connecting customers and workers. We are not responsible for the quality of work, payment issues, or disputes between parties.</p>
-        
-        <h3>7. Intellectual Property</h3>
-        <p>All content, trademarks, and data on this platform are the property of GISUGO and are protected by intellectual property laws.</p>
-        
-        <h3>8. Changes to Terms</h3>
-        <p>We reserve the right to modify these terms at any time. Continued use of the platform constitutes acceptance of modified terms.</p>
-        
-        <h3>9. Contact Information</h3>
-        <p>For questions about these terms, please contact us through the platform.</p>
+      <div class="terms-modal-lang-tabs" id="termsModalLangTabs">
+        <button class="terms-modal-lang-tab active" data-lang="english" type="button">English</button>
+        <button class="terms-modal-lang-tab" data-lang="bisaya" type="button">Bisaya</button>
+        <button class="terms-modal-lang-tab" data-lang="tagalog" type="button">Tagalog</button>
+      </div>
+      <div class="terms-modal-body" id="termsOfServiceBody">
+        <p>Loading Terms of Service...</p>
       </div>
     </div>
   </div>
@@ -1273,68 +1330,16 @@
   <div class="terms-modal-overlay" id="privacyPolicyModal">
     <div class="terms-modal-content">
       <div class="terms-modal-header">
-        <h2>Privacy Policy</h2>
+        <h2 id="privacyPolicyTitle">Privacy Policy</h2>
         <button class="terms-modal-close" id="privacyPolicyClose">✕</button>
       </div>
-      <div class="terms-modal-body">
-        <h3>1. Information We Collect</h3>
-        <p>We collect information you provide directly to us, including:</p>
-        <ul>
-          <li>Name, email address, phone number</li>
-          <li>Profile photo and personal information</li>
-          <li>Education level and work experience</li>
-          <li>Social media profile links (optional)</li>
-          <li>Job postings and application information</li>
-          <li>Chat and messaging data</li>
-          <li>General location, requested once at account creation with your permission (see Section 1A)</li>
-          <li>IP address and basic device/technical information, collected automatically for account security</li>
-        </ul>
-
-        <h3>1A. Location Information</h3>
-        <p>When you create an account, we ask for permission to access your device's general location. This is optional — you can decline, and you can also enable or disable it later from your profile settings. We use it for accuracy in local listings feeds and to understand where our community is growing. Your precise location is never shown on your public profile or visible to other users.</p>
-
-        <h3>2. How We Use Your Information</h3>
-        <p>We use collected information to:</p>
-        <ul>
-          <li>Create and manage your account</li>
-          <li>Connect customers with workers</li>
-          <li>Process job applications and hiring</li>
-          <li>Enable communication between users</li>
-          <li>Improve our platform and services</li>
-          <li>Send notifications and updates</li>
-          <li>Verify user identities</li>
-          <li>Protect the platform and our community by detecting fraud, spam, and abuse (e.g. banned users creating new accounts)</li>
-        </ul>
-        
-        <h3>3. Information Sharing</h3>
-        <p>Your profile information is visible to other users on the platform. We do not sell your personal information to third parties.</p>
-        
-        <h3>4. Data Security</h3>
-        <p>We implement security measures to protect your information. However, no method of transmission over the internet is 100% secure.</p>
-        
-        <h3>5. Firebase and Third-Party Services</h3>
-        <p>We use Firebase for authentication, database, and storage. Your data is stored securely and subject to Google's privacy policies.</p>
-        
-        <h3>6. Cookies and Tracking</h3>
-        <p>We use cookies and similar tracking technologies to improve user experience and analyze platform usage.</p>
-        
-        <h3>7. Your Rights</h3>
-        <p>You have the right to:</p>
-        <ul>
-          <li>Access your personal information</li>
-          <li>Update or correct your information</li>
-          <li>Delete your account</li>
-          <li>Opt-out of communications</li>
-        </ul>
-        
-        <h3>8. Children's Privacy</h3>
-        <p>GISUGO is not intended for users under 18 years of age. We do not knowingly collect information from children.</p>
-        
-        <h3>9. Changes to Privacy Policy</h3>
-        <p>We may update this privacy policy from time to time. Continued use of the platform constitutes acceptance of the updated policy.</p>
-        
-        <h3>10. Contact Us</h3>
-        <p>If you have questions about this privacy policy, please contact us through the platform.</p>
+      <div class="terms-modal-lang-tabs" id="privacyModalLangTabs">
+        <button class="terms-modal-lang-tab active" data-lang="english" type="button">English</button>
+        <button class="terms-modal-lang-tab" data-lang="bisaya" type="button">Bisaya</button>
+        <button class="terms-modal-lang-tab" data-lang="tagalog" type="button">Tagalog</button>
+      </div>
+      <div class="terms-modal-body" id="privacyPolicyBody">
+        <p>Loading Privacy Policy...</p>
       </div>
     </div>
   </div>
@@ -1371,6 +1376,112 @@
     const privacyPolicyModal = document.getElementById('privacyPolicyModal');
     const termsOfServiceClose = document.getElementById('termsOfServiceClose');
     const privacyPolicyClose = document.getElementById('privacyPolicyClose');
+    const termsOfServiceBody = document.getElementById('termsOfServiceBody');
+    const privacyPolicyBody = document.getElementById('privacyPolicyBody');
+    const termsOfServiceTitle = document.getElementById('termsOfServiceTitle');
+    const privacyPolicyTitle = document.getElementById('privacyPolicyTitle');
+    const legalModalTitles = {
+      terms: { english: 'Terms of Service', bisaya: 'Mga Termino sa Serbisyo', tagalog: 'Mga Tuntunin ng Serbisyo' },
+      privacy: { english: 'Privacy Policy', bisaya: 'Patakaran sa Privacy', tagalog: 'Patakaran sa Privacy' }
+    };
+    let legalModalLang = 'english';
+
+    function currentSignupLanguage() {
+      const active = document.querySelector('#signupLangTabs .face-lang-tab.active');
+      return (active && active.dataset.lang) || 'english';
+    }
+
+    function showLegalModalLang(kind, lang) {
+      legalModalLang = lang || 'english';
+      const modal = kind === 'privacy' ? privacyPolicyModal : termsOfServiceModal;
+      const titleEl = kind === 'privacy' ? privacyPolicyTitle : termsOfServiceTitle;
+      const titles = legalModalTitles[kind];
+      if (!modal) return;
+      modal.querySelectorAll('.terms-modal-lang-tab').forEach(function(tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-lang') === legalModalLang);
+      });
+      modal.querySelectorAll('.signup-legal-panel').forEach(function(panel) {
+        panel.classList.toggle('active', panel.getAttribute('data-lang-content') === legalModalLang);
+      });
+      if (titleEl) titleEl.textContent = titles[legalModalLang] || titles.english;
+      const body = kind === 'privacy' ? privacyPolicyBody : termsOfServiceBody;
+      if (body) body.scrollTop = 0;
+    }
+
+    function keepSignupOpen(modalBody) {
+      if (!modalBody) return;
+      modalBody.querySelectorAll('a').forEach(function(link) {
+        const href = link.getAttribute('href') || '';
+        if (href.indexOf('privacy.html') !== -1) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (termsOfServiceModal) termsOfServiceModal.classList.remove('show');
+            if (privacyPolicyModal) privacyPolicyModal.classList.add('show');
+            showLegalModalLang('privacy', legalModalLang);
+          });
+          return;
+        }
+        if (href.indexOf('termsofservice.html') !== -1) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (privacyPolicyModal) privacyPolicyModal.classList.remove('show');
+            if (termsOfServiceModal) termsOfServiceModal.classList.add('show');
+            showLegalModalLang('terms', legalModalLang);
+          });
+          return;
+        }
+        if (href.indexOf('support.html') !== -1) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+          });
+          return;
+        }
+        if (/^https?:/i.test(href)) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener');
+        }
+      });
+    }
+
+    async function loadLegalModalContent(url, panelSelector, host) {
+      if (!host) return;
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not load ' + url);
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const panels = doc.querySelectorAll(panelSelector);
+        if (!panels.length) throw new Error('No legal text found in ' + url);
+        host.innerHTML = '';
+        panels.forEach(function(panel) {
+          const clone = panel.cloneNode(true);
+          clone.classList.add('signup-legal-panel');
+          clone.classList.remove('active');
+          host.appendChild(clone);
+        });
+        keepSignupOpen(host);
+      } catch (error) {
+        host.innerHTML = '<p>Could not load this notice. Close this window and try again.</p>';
+      }
+    }
+
+    function bindLegalModalTabs(tabHost, kind) {
+      if (!tabHost) return;
+      tabHost.addEventListener('click', function(event) {
+        const tab = event.target.closest('.terms-modal-lang-tab');
+        if (!tab) return;
+        showLegalModalLang(kind, tab.getAttribute('data-lang') || 'english');
+      });
+    }
+
+    bindLegalModalTabs(document.getElementById('termsModalLangTabs'), 'terms');
+    bindLegalModalTabs(document.getElementById('privacyModalLangTabs'), 'privacy');
+    loadLegalModalContent('termsofservice.html', '.legal-lang-content', termsOfServiceBody).then(function() {
+      showLegalModalLang('terms', currentSignupLanguage());
+    });
+    loadLegalModalContent('privacy.html', '.privacy-lang-content', privacyPolicyBody).then(function() {
+      showLegalModalLang('privacy', currentSignupLanguage());
+    });
     
     // Open Terms of Service modal
     if (termsOfServiceLink) {
@@ -1378,6 +1489,7 @@
         e.preventDefault();
         if (termsOfServiceModal) {
           termsOfServiceModal.classList.add('show');
+          showLegalModalLang('terms', currentSignupLanguage());
         }
       });
     }
@@ -1388,6 +1500,7 @@
         e.preventDefault();
         if (privacyPolicyModal) {
           privacyPolicyModal.classList.add('show');
+          showLegalModalLang('privacy', currentSignupLanguage());
         }
       });
     }

@@ -1374,7 +1374,7 @@ const APPLY_CONFIRM_COPY = {
     noteBullets: ["If you're not hired by the customer", 'If you withdraw your application'],
     withdraw: 'You can withdraw an application anytime on your {link} page.',
     linkText: 'My Applications',
-    consent: 'By applying, your phone number may be shared with the customer so they can contact you about this gig.'
+    consent: 'By applying, your phone number may be shared with the customer so they can contact you about this gig. GISUGO does not employ you and does not handle the payment. The customer pays you directly.'
   },
   bisaya: {
     ofWord: 'sa',
@@ -1384,7 +1384,7 @@ const APPLY_CONFIRM_COPY = {
     noteBullets: ['Kung dili ka ma-hire sa customer', 'Kung mo-withdraw ka sa imong application'],
     withdraw: 'Pwede ka mo-withdraw og application bisan kanus-a sa imong {link} page.',
     linkText: 'My Applications',
-    consent: 'Sa pag-apply, ang imong numero sa telepono mahimong ipaambit sa customer aron makontak ka bahin niini nga gig.'
+    consent: 'Sa pag-apply, ang imong numero sa telepono mahimong ipaambit sa customer aron makontak ka bahin niini nga gig. Dili ka empleyado sa GISUGO, ug dili kini magkupot sa bayad. Ang customer ang mobayad nimo direkta.'
   },
   tagalog: {
     ofWord: 'sa',
@@ -1394,7 +1394,7 @@ const APPLY_CONFIRM_COPY = {
     noteBullets: ['Kung hindi ka na-hire ng customer', 'Kung i-withdraw mo ang iyong application'],
     withdraw: 'Pwede kang mag-withdraw ng application kahit kailan sa iyong {link} page.',
     linkText: 'My Applications',
-    consent: 'Sa pag-apply, ang iyong numero ng telepono ay maaaring ibahagi sa customer para makontak ka tungkol sa gig na ito.'
+    consent: 'Sa pag-apply, ang iyong numero ng telepono ay maaaring ibahagi sa customer para makontak ka tungkol sa gig na ito. Hindi ka empleyado ng GISUGO, at hindi nito hawak ang bayad. Ang customer ang magbabayad sa iyo nang direkta.'
   }
 };
 
