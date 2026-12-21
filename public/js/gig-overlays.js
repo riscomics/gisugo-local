@@ -605,8 +605,8 @@
                                 <div class="disclaimer-point"><span class="point-number">2.</span><span class="point-text"><strong>Payment:</strong> You pay the worker directly. GISUGO does not collect, hold, or send the payment, and does not recover unpaid amounts.</span></div>
                                 <div class="disclaimer-point"><span class="point-number">3.</span><span class="point-text"><strong>Face Verification:</strong> A Face Verified badge means a selfie video was submitted. It is not a background check, a government ID check, or a guarantee of safety or work quality.</span></div>
                                 <div class="disclaimer-point"><span class="point-number">4.</span><span class="point-text"><strong>Your responsibility:</strong> You agree the work with the worker, meet safely, and follow Philippine law. Do not hire anyone under 18. Do not arrange illegal work.</span></div>
-                                <div class="disclaimer-point"><span class="point-number">5.</span><span class="point-text"><strong>Employment and tax:</strong> A label on this screen does not decide whether you and the worker have an employment relationship. That depends on how the work is actually arranged and done. You are responsible for any tax that applies to you. GISUGO does not withhold tax or issue BIR forms.</span></div>
-                                <div class="disclaimer-point"><span class="point-number">6.</span><span class="point-text"><strong>Limits:</strong> GISUGO does not guarantee the work, the payment, or anyone's safety, and does not provide insurance. This notice does not remove any duty that Philippine law places on GISUGO.</span></div>
+                                <div class="disclaimer-point"><span class="point-number">5.</span><div class="point-text"><strong>Employment and tax:</strong><ul class="point-sublist"><li>A label on this screen does not decide whether you and the worker have an employment relationship. That depends on how the work is actually arranged and done.</li><li>You are responsible for any tax that applies to you.</li><li>GISUGO does not withhold tax or issue BIR forms.</li></ul></div></div>
+                                <div class="disclaimer-point"><span class="point-number">6.</span><div class="point-text"><strong>Limits:</strong><ul class="point-sublist"><li>GISUGO does not guarantee the work, the payment, or anyone's safety.</li><li>GISUGO does not provide insurance. That includes health insurance, accident insurance, liability coverage, and workers' compensation.</li><li>GISUGO does not pay for injury, property damage, lost or stolen items, or unpaid work.</li><li>If you want insurance for yourself, your property, or the work, you arrange that yourself.</li></ul></div></div>
                             </div>
                             <div class="safety-recommendations">
                                 <div class="safety-header"><span class="safety-icon">🛡️</span><span class="safety-title">Safety Recommendations</span></div>
@@ -618,6 +618,10 @@
                                     <li>Trust your instincts - cancel if something feels wrong</li>
                                 </ul>
                             </div>
+                            <div class="gig-smarts-tip">
+                                <div class="gig-smarts-header"><span class="gig-smarts-icon">💡</span><span class="gig-smarts-title">Gig Smarts</span></div>
+                                <p class="gig-smarts-text"><strong>This job. This pay.</strong> That's the deal. If you mention "more work later" or "full-time hire" — that is separate and not part of this agreement. This offer is for this gig only.</p>
+                            </div>
                         </div>
                         <div class="disclaimer-content lang-content" id="confirmHireBisaya" style="display:none;">
                             <p><strong>IMPORTANTE:</strong> Kung i-offer nimo kini nga gig, imong gidawat ang mosunod:</p>
@@ -626,8 +630,8 @@
                                 <div class="disclaimer-point"><span class="point-number">2.</span><span class="point-text"><strong>Bayad:</strong> Ikaw ang mobayad direkta sa worker. Ang GISUGO dili mokolekta, dili mokupot, ug dili mopadala sa bayad, ug dili mokuha sa wala mabayri.</span></div>
                                 <div class="disclaimer-point"><span class="point-number">3.</span><span class="point-text"><strong>Face Verification:</strong> Ang Face Verified badge nagpasabot nga naay selfie video. Dili kini background check, dili government ID check, ug dili garantiya sa kaluwasan o kalidad sa trabaho.</span></div>
                                 <div class="disclaimer-point"><span class="point-number">4.</span><span class="point-text"><strong>Imong responsibilidad:</strong> Ikaw ug ang worker ang magkasabot sa trabaho, magkita nga luwas, ug mosunod sa balaod sa Pilipinas. Ayaw pag-hire og ubos sa 18. Ayaw paghikay og ilegal nga trabaho.</span></div>
-                                <div class="disclaimer-point"><span class="point-number">5.</span><span class="point-text"><strong>Trabaho ug tax:</strong> Ang label niini nga screen dili magdesisyon kung employer-employee ba mo. Depende na sa tinuod nga paghikay ug pagbuhat sa trabaho. Ikaw ang responsable sa tax nga angay nimo. Ang GISUGO dili mag-withhold ug tax ug dili mag-issue ug BIR forms.</span></div>
-                                <div class="disclaimer-point"><span class="point-number">6.</span><span class="point-text"><strong>Limitasyon:</strong> Ang GISUGO dili mogarantiya sa trabaho, bayad, o kaluwasan, ug walay insurance. Kini nga pahibalo dili magtangtang sa bisan unsang katungdanan nga gibutang sa balaod sa Pilipinas sa GISUGO.</span></div>
+                                <div class="disclaimer-point"><span class="point-number">5.</span><div class="point-text"><strong>Trabaho ug tax:</strong><ul class="point-sublist"><li>Ang label niini nga screen dili magdesisyon kung employer-employee ba mo. Depende na sa tinuod nga paghikay ug pagbuhat sa trabaho.</li><li>Ikaw ang responsable sa tax nga angay nimo.</li><li>Ang GISUGO dili mag-withhold ug tax ug dili mag-issue ug BIR forms.</li></ul></div></div>
+                                <div class="disclaimer-point"><span class="point-number">6.</span><div class="point-text"><strong>Limitasyon:</strong><ul class="point-sublist"><li>Ang GISUGO dili mogarantiya sa trabaho, bayad, o kaluwasan.</li><li>Walay insurance ang GISUGO. Apil niini ang health insurance, accident insurance, liability coverage, ug workers' compensation.</li><li>Ang GISUGO dili mobayad sa samad, kadaot sa kabtangan, nawala o nakawat nga butang, o wala mabayri nga trabaho.</li><li>Kung gusto nimo og insurance para sa imong kaugalingon, kabtangan, o trabaho, ikaw ang mohikay niana.</li></ul></div></div>
                             </div>
                             <div class="safety-recommendations">
                                 <div class="safety-header"><span class="safety-icon">🛡️</span><span class="safety-title">Safety Tips</span></div>
@@ -639,6 +643,10 @@
                                     <li>Salig sa imong instinct — i-cancel kung dili ka komportable</li>
                                 </ul>
                             </div>
+                            <div class="gig-smarts-tip">
+                                <div class="gig-smarts-header"><span class="gig-smarts-icon">💡</span><span class="gig-smarts-title">Gig Smarts</span></div>
+                                <p class="gig-smarts-text"><strong>Kani nga trabaho. Kani nga bayad.</strong> Mao ra na ang deal. Kung mag-mention ka ug "more work later" o "full-time hire" — lahi na na ug dili apil sa agreement. Kini nga offer para ani nga gig ra.</p>
+                            </div>
                         </div>
                         <div class="disclaimer-content lang-content" id="confirmHireTagalog" style="display:none;">
                             <p><strong>MAHALAGA:</strong> Sa pag-offer ng gig na ito, kinikilala mo ang mga sumusunod:</p>
@@ -647,8 +655,8 @@
                                 <div class="disclaimer-point"><span class="point-number">2.</span><span class="point-text"><strong>Bayad:</strong> Ikaw ang magbabayad nang direkta sa worker. Hindi kinokolekta, hinahawakan, o ipinapadala ng GISUGO ang bayad, at hindi nito hinahabol ang hindi nabayaran.</span></div>
                                 <div class="disclaimer-point"><span class="point-number">3.</span><span class="point-text"><strong>Face Verification:</strong> Ang Face Verified badge ay nangangahulugang may isinumiteng selfie video. Hindi ito background check, hindi government ID check, at hindi garantiya ng kaligtasan o kalidad ng trabaho.</span></div>
                                 <div class="disclaimer-point"><span class="point-number">4.</span><span class="point-text"><strong>Iyong responsibilidad:</strong> Ikaw at ang worker ang magkakasundo sa trabaho, magkikita nang ligtas, at susunod sa batas ng Pilipinas. Huwag mag-hire ng wala pang 18. Huwag mag-ayos ng ilegal na trabaho.</span></div>
-                                <div class="disclaimer-point"><span class="point-number">5.</span><span class="point-text"><strong>Trabaho at tax:</strong> Ang label sa screen na ito ay hindi nagpapasya kung employer-employee kayo. Depende iyon sa aktwal na pagkakaayos at paggawa ng trabaho. Ikaw ang responsable sa tax na naaangkop sa iyo. Hindi nagwi-withhold ng tax ang GISUGO at hindi nag-iisyu ng BIR forms.</span></div>
-                                <div class="disclaimer-point"><span class="point-number">6.</span><span class="point-text"><strong>Limitasyon:</strong> Hindi ginagarantiya ng GISUGO ang trabaho, bayad, o kaligtasan, at walang insurance. Hindi inaalis ng paalalang ito ang anumang tungkuling inilagay ng batas ng Pilipinas sa GISUGO.</span></div>
+                                <div class="disclaimer-point"><span class="point-number">5.</span><div class="point-text"><strong>Trabaho at tax:</strong><ul class="point-sublist"><li>Ang label sa screen na ito ay hindi nagpapasya kung employer-employee kayo. Depende iyon sa aktwal na pagkakaayos at paggawa ng trabaho.</li><li>Ikaw ang responsable sa tax na naaangkop sa iyo.</li><li>Hindi nagwi-withhold ng tax ang GISUGO at hindi nag-iisyu ng BIR forms.</li></ul></div></div>
+                                <div class="disclaimer-point"><span class="point-number">6.</span><div class="point-text"><strong>Limitasyon:</strong><ul class="point-sublist"><li>Hindi ginagarantiya ng GISUGO ang trabaho, bayad, o kaligtasan.</li><li>Walang insurance ang GISUGO. Kasama rito ang health insurance, accident insurance, liability coverage, at workers' compensation.</li><li>Hindi nagbabayad ang GISUGO para sa pinsala, sira sa ari-arian, nawala o ninakaw na gamit, o hindi nabayarang trabaho.</li><li>Kung gusto mo ng insurance para sa sarili mo, ari-arian, o trabaho, ikaw ang mag-aayos niyon.</li></ul></div></div>
                             </div>
                             <div class="safety-recommendations">
                                 <div class="safety-header"><span class="safety-icon">🛡️</span><span class="safety-title">Mga Payo sa Kaligtasan</span></div>
@@ -659,6 +667,10 @@
                                     <li>Bantayan ang iyong mga mahahalagang gamit habang nagtatrabaho siya</li>
                                     <li>Magtiwala sa iyong instinct — i-cancel kung may kakaiba</li>
                                 </ul>
+                            </div>
+                            <div class="gig-smarts-tip">
+                                <div class="gig-smarts-header"><span class="gig-smarts-icon">💡</span><span class="gig-smarts-title">Gig Smarts</span></div>
+                                <p class="gig-smarts-text"><strong>Itong trabaho. Itong bayad.</strong> Yan lang ang deal. Kung mag-mention ka ng "more work later" o "full-time hire" — hiwalay na iyon at hindi kasama sa agreement. Ang offer na ito ay para sa gig na ito lang.</p>
                             </div>
                         </div>
                     </div>

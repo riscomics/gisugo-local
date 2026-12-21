@@ -357,10 +357,78 @@ if (proPrestigeOverlay) {
 
 // ===== FACE VERIFIED OVERLAY FUNCTIONALITY =====
 
+const FACE_PRESTIGE_COPY = {
+  english: {
+    ownerShared: 'shared a Selfie Video greeting!',
+    visitorShared: 'shared a Selfie Video greeting!',
+    ownerFeatures: [
+      'As a FRIENDLY introduction to the Community.',
+      'So people can see what you look like before meeting you.',
+      'And help other users to take a chance with you.',
+      'Required once before you post or apply. This is not a guarantee of safety or work quality.'
+    ],
+    visitorFeatures: [
+      'As a FRIENDLY introduction to the Community.',
+      'So you can see what this member looks like before meeting them.',
+      'And help you decide whether to take a chance with them.',
+      'This member completed Face Verification once. This is not a guarantee of safety or work quality.'
+    ]
+  },
+  bisaya: {
+    ownerShared: 'ni-share ug Selfie Video greeting!',
+    visitorShared: 'ni-share ug Selfie Video greeting!',
+    ownerFeatures: [
+      'Isip usa ka FRIENDLY nga introduction sa Community.',
+      'Aron makita sa mga tawo ang imong nawong sa dili pa mo magkita.',
+      'Ug makatabang sa ubang users nga mo-take ug chance nimo.',
+      'Kinahanglan kausa sa dili pa ka mo-post o mo-apply. Dili kini garantiya sa kaluwasan o kalidad sa trabaho.'
+    ],
+    visitorFeatures: [
+      'Isip usa ka FRIENDLY nga introduction sa Community.',
+      'Aron makita nimo ang nawong niining member sa dili pa mo magkita.',
+      'Ug makatabang nimo pagdesisyon kung mo-take ka ug chance nila.',
+      'Nahuman na niining member ang Face Verification kausa. Dili kini garantiya sa kaluwasan o kalidad sa trabaho.'
+    ]
+  },
+  tagalog: {
+    ownerShared: 'nag-share ng Selfie Video greeting!',
+    visitorShared: 'nag-share ng Selfie Video greeting!',
+    ownerFeatures: [
+      'Bilang isang FRIENDLY na introduction sa Community.',
+      'Para makita ng mga tao ang itsura mo bago kayo magkita.',
+      'At makatulong sa ibang users na sumubok at magtiwala sa iyo.',
+      'Kailangan isang beses bago ka mag-post o mag-apply. Hindi ito garantiya ng kaligtasan o kalidad ng trabaho.'
+    ],
+    visitorFeatures: [
+      'Bilang isang FRIENDLY na introduction sa Community.',
+      'Para makita mo ang itsura ng member na ito bago kayo magkita.',
+      'At makatulong sa iyo na magpasya kung susubok at magtitiwala sa kanila.',
+      'Natapos na ng member na ito ang Face Verification nang isang beses. Hindi ito garantiya ng kaligtasan o kalidad ng trabaho.'
+    ]
+  }
+};
+
+function applyFacePrestigeCopyForRole() {
+  if (!facePrestigeOverlay) return;
+  const isOwner = typeof isOwnProfile === 'function' && isOwnProfile();
+  facePrestigeOverlay.querySelectorAll('.face-lang-content').forEach((content) => {
+    const lang = content.dataset.langContent || 'english';
+    const copy = FACE_PRESTIGE_COPY[lang] || FACE_PRESTIGE_COPY.english;
+    const sharedEl = content.querySelector('.face-prestige-shared');
+    if (sharedEl) sharedEl.textContent = isOwner ? copy.ownerShared : copy.visitorShared;
+    const featureEls = content.querySelectorAll('.face-feature-text');
+    const features = isOwner ? copy.ownerFeatures : copy.visitorFeatures;
+    featureEls.forEach((el, index) => {
+      if (features[index]) el.textContent = features[index];
+    });
+  });
+}
+
 function openFacePrestigeOverlay() {
   if (facePrestigeOverlay) {
     facePrestigeOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+    applyFacePrestigeCopyForRole();
     activateFacePrestigeLanguage('english');
     populateFacePrestigeName();
     populateFacePrestigePreview();
@@ -1899,19 +1967,55 @@ const NOT_VERIFIED_COPY = {
     visitorMessage: 'This member is not Face Verified yet.',
     visitorDisclaimer: 'You may continue with this member. Face Verification is a selfie video, not a guarantee of safety. If you want more peace of mind, ask them to get Face Verified first.',
     ownerMessage: 'You are not Face Verified yet.',
-    ownerDisclaimer: 'You can continue using GISUGO while unverified. Get Face Verified anytime when you are ready.'
+    ownerDisclaimer: 'You can continue using GISUGO while unverified. Get Face Verified anytime when you are ready.',
+    ownerFeatures: [
+      'Face Verification is a short selfie video saying your name',
+      'It helps people trust who they are talking to',
+      'You can still use GISUGO while unverified',
+      'Your selfie video is not public by default'
+    ],
+    visitorFeatures: [
+      'Face Verification is a short selfie video of this member saying their name',
+      'It helps people trust who they are talking to',
+      'This member can still use GISUGO while unverified',
+      'Selfie videos are not public by default'
+    ]
   },
   bisaya: {
     visitorMessage: 'Kining member wala pa ma Face Verified.',
     visitorDisclaimer: 'Pwede ra ka mopadayon. Ang Face Verification kay selfie video, dili garantiya sa kaluwasan. Kung gusto kag dugang kasiguruhan, pwede nimo sila hangyuon nga magpa Face Verified una.',
     ownerMessage: 'Wala pa ka ma Face Verified.',
-    ownerDisclaimer: 'Pwede gihapon ka mogamit sa GISUGO bisan unverified pa. Pa Face Verify kung ready na ka.'
+    ownerDisclaimer: 'Pwede gihapon ka mogamit sa GISUGO bisan unverified pa. Pa Face Verify kung ready na ka.',
+    ownerFeatures: [
+      'Ang Face Verification kay mubo nga selfie video nga mosulti sa imong ngalan',
+      'Makatabang ni para mas kasaligan ang ka-transact nimo',
+      'Pwede gihapon ka mogamit sa GISUGO bisan unverified pa',
+      'Dili public ang imong selfie video by default'
+    ],
+    visitorFeatures: [
+      'Ang Face Verification kay mubo nga selfie video niining member nga mosulti sa ilang ngalan',
+      'Makatabang ni para mas kasaligan ang ka-transact nimo',
+      'Pwede gihapon mogamit kining member sa GISUGO bisan unverified pa',
+      'Dili public ang selfie video by default'
+    ]
   },
   tagalog: {
     visitorMessage: 'Hindi pa Face Verified ang member na ito.',
     visitorDisclaimer: 'Pwede ka pa ring magpatuloy. Ang Face Verification ay selfie video, hindi garantiya ng kaligtasan. Kung gusto mo ng dagdag na confidence, puwede mong hilingin na magpa Face Verified muna sila.',
     ownerMessage: 'Hindi ka pa Face Verified.',
-    ownerDisclaimer: 'Pwede ka pa ring gumamit ng GISUGO kahit unverified pa. Magpa Face Verify kapag handa ka na.'
+    ownerDisclaimer: 'Pwede ka pa ring gumamit ng GISUGO kahit unverified pa. Magpa Face Verify kapag handa ka na.',
+    ownerFeatures: [
+      'Ang Face Verification ay maikling selfie video habang sinasabi mo ang iyong pangalan',
+      'Nakakatulong ito para mas mapagkatiwalaan ang kausap mo',
+      'Pwede ka pa ring gumamit ng GISUGO kahit unverified',
+      'Hindi public ang iyong selfie video by default'
+    ],
+    visitorFeatures: [
+      'Ang Face Verification ay maikling selfie video ng member na ito habang sinasabi ang kanilang pangalan',
+      'Nakakatulong ito para mas mapagkatiwalaan ang kausap mo',
+      'Pwede pa ring gumamit ang member na ito ng GISUGO kahit unverified',
+      'Hindi public ang selfie video by default'
+    ]
   }
 };
 
@@ -1931,6 +2035,11 @@ function updateNotVerifiedCopyForContext(lang) {
   if (disclaimerEl) {
     disclaimerEl.textContent = isOwner ? copy.ownerDisclaimer : copy.visitorDisclaimer;
   }
+  const featureEls = content.querySelectorAll('.new-feature-text');
+  const features = isOwner ? copy.ownerFeatures : copy.visitorFeatures;
+  featureEls.forEach((el, index) => {
+    if (features && features[index]) el.textContent = features[index];
+  });
 }
 
 function activateNotVerifiedLanguage(lang) {

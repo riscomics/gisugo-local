@@ -2386,6 +2386,15 @@ body:has(.jobs-header) {
   font-weight: 600;
 }
 
+.point-sublist {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.point-sublist li {
+  margin: 0.28rem 0;
+}
+
 /* Safety Recommendations */
 .safety-recommendations {
   background: rgba(72, 187, 120, 0.08);
