@@ -391,25 +391,20 @@ document.addEventListener('DOMContentLoaded', async function() {
   initializeGoogleSignIn();
   initializeFacebookSignIn();
   initializePhonePasswordSignup();
-  if (!oauthPending) maybeShowNativeAppSignupPrompt();
   checkPendingAuth(); // Check if redirected from login with pending auth
   checkExistingAuthUser(); // Check if user is already authenticated
   if (typeof getPublicPlatformPolicy === 'function') {
     getPublicPlatformPolicy().then((policy) => {
-      if (!policy || policy.allowRegistration !== false) return;
-      const notice = document.createElement('div');
-      notice.style.cssText = 'margin:12px 16px;padding:14px;border-radius:12px;background:#7f1d1d;color:#fee2e2;border:1px solid #ef4444;font-weight:700;';
-      notice.textContent = 'New registration is paused right now. Existing accounts can still log in.';
-      const host = document.querySelector('form') || document.body;
-      host.parentNode.insertBefore(notice, host);
-      ['googleSignInBtn', 'facebookSignInBtn', 'phoneSignupToggleBtn'].forEach((id) => {
-        const btn = document.getElementById(id);
-        if (btn) btn.disabled = true;
-      });
-      document.querySelectorAll('#signupForm button[type="submit"], form button[type="submit"]').forEach((btn) => {
-        btn.disabled = true;
-      });
-    }).catch(() => {});
+      if (policy && policy.allowRegistration === false) {
+        showRegistrationPausedOverlay();
+        return;
+      }
+      if (!oauthPending) maybeShowNativeAppSignupPrompt();
+    }).catch(() => {
+      if (!oauthPending) maybeShowNativeAppSignupPrompt();
+    });
+  } else if (!oauthPending) {
+    maybeShowNativeAppSignupPrompt();
   }
 
   // If a Facebook-app device login was mid-flight when this page (re)loaded
@@ -1385,7 +1380,7 @@ async function handleFormSubmission(event) {
       if (policy && policy.allowRegistration === false) {
         hideLoadingOverlay();
         isSigningUp = false;
-        showInputGuideHint('New registration is paused right now. Existing accounts can still log in.', 'REGISTRATION PAUSED', '⏸️');
+        showRegistrationPausedOverlay();
         return;
       }
     } catch (_) {}
@@ -1859,6 +1854,25 @@ function initializeFacebookSignIn() {
 // Initialize the "Sign Up with Phone & Password" toggle. Reveals the password
 // fields and switches the signup into phone_password mode. The account itself is
 // created at submit time (see handleFormSubmission) from the phone + password.
+function showRegistrationPausedOverlay() {
+  const overlay = document.getElementById('registrationPausedOverlay');
+  const form = document.getElementById('signupForm');
+  const nativePrompt = document.getElementById('nativeAppSignupPrompt');
+  if (nativePrompt) {
+    nativePrompt.classList.remove('show');
+    nativePrompt.setAttribute('aria-hidden', 'true');
+  }
+  if (form) {
+    form.classList.add('registration-paused');
+    form.querySelectorAll('input, select, textarea, button').forEach((el) => {
+      el.disabled = true;
+    });
+  }
+  if (!overlay) return;
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+}
+
 function maybeShowNativeAppSignupPrompt() {
   const overlay = document.getElementById('nativeAppSignupPrompt');
   const detectedEl = document.getElementById('nativeAppPromptDetected');

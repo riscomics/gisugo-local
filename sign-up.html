@@ -474,6 +474,39 @@
       color: #6b7280 !important;
     }
     
+    .registration-paused-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(2, 6, 23, 0.62);
+    }
+    .registration-paused-overlay.show {
+      display: flex;
+    }
+    .registration-paused-card {
+      max-width: 380px;
+      width: 100%;
+      box-sizing: border-box;
+      background: #7f1d1d;
+      border: 1px solid #ef4444;
+      border-radius: 16px;
+      padding: 22px 20px;
+      color: #fee2e2;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      line-height: 1.45;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .signup-form.registration-paused {
+      pointer-events: none;
+      user-select: none;
+    }
+
     .native-app-prompt-overlay {
       position: fixed;
       inset: 0;
@@ -1253,6 +1286,12 @@
     </form>
   </div>
 
+  <div class="registration-paused-overlay" id="registrationPausedOverlay" aria-hidden="true">
+    <div class="registration-paused-card" role="alertdialog" aria-modal="true" aria-labelledby="registrationPausedText">
+      <div id="registrationPausedText">New registration is paused right now. Existing accounts can still log in.</div>
+    </div>
+  </div>
+
   <div class="native-app-prompt-overlay" id="nativeAppSignupPrompt" aria-hidden="true">
     <div class="native-app-prompt-card" role="dialog" aria-modal="true" aria-labelledby="nativeAppPromptTitle">
       <div class="native-app-prompt-detected" id="nativeAppPromptDetected"></div>
@@ -1361,7 +1400,7 @@
   <script src="public/js/firebase-storage.js?v=5"></script>
   <script src="public/js/ph-regions-geo.js?v=4"></script>
   
-  <script src="public/js/sign-up.js?v=8.18"></script>
+  <script src="public/js/sign-up.js?v=8.19"></script>
   
   <script>
     // ===== SIGNUP FLOW MANAGEMENT =====
