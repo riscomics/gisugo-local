@@ -1291,6 +1291,34 @@
       <div id="registrationPausedText">New registration is paused right now. Existing accounts can still log in.</div>
     </div>
   </div>
+  <script>
+    (function showPausedRegistrationEarly() {
+      var overlay = document.getElementById('registrationPausedOverlay');
+      var form = document.getElementById('signupForm');
+      function setPaused(paused) {
+        if (form) {
+          form.classList.toggle('registration-paused', paused);
+          form.querySelectorAll('input, select, textarea, button').forEach(function(el) {
+            el.disabled = paused;
+          });
+        }
+        if (!overlay) return;
+        overlay.classList.toggle('show', paused);
+        overlay.setAttribute('aria-hidden', paused ? 'false' : 'true');
+      }
+      try {
+        if (localStorage.getItem('gisugo_registration_paused') === '1') setPaused(true);
+      } catch (e) {}
+      fetch('https://firestore.googleapis.com/v1/projects/gisugo1/databases/(default)/documents/platform_settings/public')
+        .then(function(response) { return response.ok ? response.json() : null; })
+        .then(function(doc) {
+          var paused = !!(doc && doc.fields && doc.fields.allowRegistration && doc.fields.allowRegistration.booleanValue === false);
+          try { localStorage.setItem('gisugo_registration_paused', paused ? '1' : '0'); } catch (e) {}
+          setPaused(paused);
+        })
+        .catch(function() {});
+    })();
+  </script>
 
   <div class="native-app-prompt-overlay" id="nativeAppSignupPrompt" aria-hidden="true">
     <div class="native-app-prompt-card" role="dialog" aria-modal="true" aria-labelledby="nativeAppPromptTitle">
@@ -1400,7 +1428,7 @@
   <script src="public/js/firebase-storage.js?v=5"></script>
   <script src="public/js/ph-regions-geo.js?v=4"></script>
   
-  <script src="public/js/sign-up.js?v=8.19"></script>
+  <script src="public/js/sign-up.js?v=8.20"></script>
   
   <script>
     // ===== SIGNUP FLOW MANAGEMENT =====

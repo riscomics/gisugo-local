@@ -399,6 +399,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         showRegistrationPausedOverlay();
         return;
       }
+      hideRegistrationPausedOverlay();
       if (!oauthPending) maybeShowNativeAppSignupPrompt();
     }).catch(() => {
       if (!oauthPending) maybeShowNativeAppSignupPrompt();
@@ -1871,6 +1872,23 @@ function showRegistrationPausedOverlay() {
   if (!overlay) return;
   overlay.classList.add('show');
   overlay.setAttribute('aria-hidden', 'false');
+  try { localStorage.setItem('gisugo_registration_paused', '1'); } catch (e) {}
+}
+
+function hideRegistrationPausedOverlay() {
+  const overlay = document.getElementById('registrationPausedOverlay');
+  const form = document.getElementById('signupForm');
+  if (form) {
+    form.classList.remove('registration-paused');
+    form.querySelectorAll('input, select, textarea, button').forEach((el) => {
+      el.disabled = false;
+    });
+  }
+  if (overlay) {
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+  try { localStorage.setItem('gisugo_registration_paused', '0'); } catch (e) {}
 }
 
 function maybeShowNativeAppSignupPrompt() {
