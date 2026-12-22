@@ -9513,6 +9513,7 @@ body.admin-dashboard.overview-tiles-settled #overview .dashboard-card.clickable-
     font-size: 0.95rem;
     font-weight: 600;
     color: #f7fafc;
+    overflow-wrap: anywhere;
 }
 
 .user-gigs-listed-btn {

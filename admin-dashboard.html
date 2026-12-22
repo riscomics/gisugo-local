@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GISUGO Admin Dashboard</title>
     <link rel="icon" type="image/png" href="public/images/Gisugo-icon.png">
-    <link rel="stylesheet" href="public/css/admin-dashboard.css?v=43">
+    <link rel="stylesheet" href="public/css/admin-dashboard.css?v=44">
     <!-- Access gate: dashboard content stays hidden until admin-auth-gate.js
          confirms the signed-in account is on the admins list. Prevents a
          flash of real dashboard content for logged-out/non-admin visitors. -->
@@ -1906,6 +1906,36 @@
                                         </div>
                                         <div class="user-info-row">
                                             <div class="user-info-item">
+                                                <div class="user-info-label">SIGNUP IP:</div>
+                                                <div class="user-info-value" id="userSignupIp">Loading...</div>
+                                            </div>
+                                            <div class="user-info-item">
+                                                <div class="user-info-label">TIMEZONE:</div>
+                                                <div class="user-info-value" id="userSignupTimezone">Loading...</div>
+                                            </div>
+                                        </div>
+                                        <div class="user-info-row">
+                                            <div class="user-info-item">
+                                                <div class="user-info-label">LANGUAGE:</div>
+                                                <div class="user-info-value" id="userSignupLanguage">Loading...</div>
+                                            </div>
+                                            <div class="user-info-item">
+                                                <div class="user-info-label">LOCATION SHARED:</div>
+                                                <div class="user-info-value" id="userLocationShared">Loading...</div>
+                                            </div>
+                                        </div>
+                                        <div class="user-info-row">
+                                            <div class="user-info-item">
+                                                <div class="user-info-label">REFERRER:</div>
+                                                <div class="user-info-value" id="userSignupReferrer">Loading...</div>
+                                            </div>
+                                            <div class="user-info-item">
+                                                <div class="user-info-label">BROWSER:</div>
+                                                <div class="user-info-value" id="userSignupBrowser">Loading...</div>
+                                            </div>
+                                        </div>
+                                        <div class="user-info-row">
+                                            <div class="user-info-item">
                                                 <div class="user-info-label">GIGS LISTED:</div>
                                                 <button type="button" class="user-info-value user-gigs-listed-btn" id="userGigsListed" title="View listed gigs">0</button>
                                             </div>
@@ -3516,7 +3546,7 @@
     <!-- Firebase Helper Modules -->
     <script src="public/js/firebase-config.js?v=20260821ga"></script>
     <script src="public/js/firebase-auth.js"></script>
-    <script src="public/js/firebase-db.js?v=113"></script>
+    <script src="public/js/firebase-db.js?v=117"></script>
     <script src="public/js/firebase-storage.js?v=6"></script>
     <script src="public/js/support-taxonomy.js?v=3"></script>
     
@@ -3528,7 +3558,7 @@
     <script src="public/js/admin-auth-gate.js?v=6"></script>
     
     <!-- Basic JavaScript for Navigation -->
-    <script src="public/js/admin-dashboard.js?v=60"></script>
+    <script src="public/js/admin-dashboard.js?v=61"></script>
     
     
 </body>

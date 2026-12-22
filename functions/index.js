@@ -3013,6 +3013,7 @@ exports.submitSignupLocation = onCall(
           capturedAt: admin.firestore.FieldValue.serverTimestamp()
         },
         lastSignupIp: ip,
+        locationShared: true,
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
 
@@ -3047,6 +3048,58 @@ exports.submitSignupLocation = onCall(
     } catch (error) {
       logger.error("submitSignupLocation failed", { uid, error: String(error) });
       throw new HttpsError("internal", "Could not save location.");
+    }
+  }
+);
+
+function clipSignupField(value, max) {
+  return String(value || "").trim().slice(0, max);
+}
+
+// Admin-only signup snapshot. Written once, after the profile exists, even
+// when the person later skips the map pin. A later location share must not
+// replace this object. Client writes stay closed by firestore.rules.
+exports.recordSignupSecurity = onCall(
+  { region: "asia-southeast1", cors: true },
+  async (request) => {
+    const uid = request.auth?.uid || "";
+    if (!uid) {
+      throw new HttpsError("unauthenticated", "Authentication required.");
+    }
+
+    const headers = request.rawRequest?.headers || {};
+    const signup = {
+      ip: getCallerIp(request),
+      userAgent: clipSignupField(headers["user-agent"], 400),
+      acceptLanguage: clipSignupField(headers["accept-language"], 120),
+      timezone: clipSignupField(request.data?.timezone, 80),
+      screen: clipSignupField(request.data?.screen, 24),
+      platform: clipSignupField(request.data?.platform, 80),
+      referrer: clipSignupField(request.data?.referrer, 300),
+      page: clipSignupField(request.data?.page, 200),
+      surface: request.data?.surface === "native" ? "native" : "web",
+      capturedAt: admin.firestore.FieldValue.serverTimestamp()
+    };
+
+    const securityRef = db.collection("security_metadata").doc(uid);
+    try {
+      const wrote = await db.runTransaction(async (tx) => {
+        const snap = await tx.get(securityRef);
+        const existing = snap.exists ? (snap.data() || {}) : {};
+        if (existing.signup && existing.signup.ip) {
+          return false;
+        }
+        tx.set(securityRef, {
+          signup,
+          locationShared: existing.location ? true : (existing.locationShared === true),
+          updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        return true;
+      });
+      return { saved: true, already: !wrote };
+    } catch (error) {
+      logger.error("recordSignupSecurity failed", { uid, error: String(error) });
+      throw new HttpsError("internal", "Could not save signup record.");
     }
   }
 );

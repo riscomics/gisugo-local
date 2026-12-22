@@ -5767,7 +5767,19 @@ function slimListedGigFromDoc(doc) {
 async function getUserModerationExtras(uid) {
   const db = getFirestore();
   const safeUid = String(uid || '').trim();
-  const empty = { region: null, ipAddress: null, phoneNumber: null, gigsListed: 0, applications: 0, listedGigs: [] };
+  const empty = {
+    region: null,
+    ipAddress: null,
+    userAgent: null,
+    language: null,
+    timezone: null,
+    referrer: null,
+    locationShared: null,
+    phoneNumber: null,
+    gigsListed: 0,
+    applications: 0,
+    listedGigs: []
+  };
   if (!db || !safeUid) return empty;
 
   const [securityResult, privateResult, gigsCountResult, appsCountResult] = await Promise.allSettled([
@@ -5779,10 +5791,22 @@ async function getUserModerationExtras(uid) {
 
   let region = null;
   let ipAddress = null;
+  let userAgent = null;
+  let language = null;
+  let timezone = null;
+  let referrer = null;
+  let locationShared = null;
   if (securityResult.status === 'fulfilled' && securityResult.value.exists) {
     const data = securityResult.value.data() || {};
+    const signup = data.signup && typeof data.signup === 'object' ? data.signup : {};
     region = data.location?.region || null;
-    ipAddress = data.lastSignupIp || null;
+    ipAddress = signup.ip || data.lastSignupIp || null;
+    userAgent = signup.userAgent || null;
+    language = signup.acceptLanguage || null;
+    timezone = signup.timezone || null;
+    referrer = signup.referrer || null;
+    if (data.locationShared === true || data.location) locationShared = true;
+    else if (data.locationShared === false || signup.ip) locationShared = false;
   } else if (securityResult.status === 'rejected') {
     console.error('❌ Error loading security_metadata (admin):', securityResult.reason);
   }
@@ -5804,6 +5828,11 @@ async function getUserModerationExtras(uid) {
   return {
     region,
     ipAddress,
+    userAgent,
+    language,
+    timezone,
+    referrer,
+    locationShared,
     phoneNumber,
     gigsListed: listedGigs.length,
     listedGigs,

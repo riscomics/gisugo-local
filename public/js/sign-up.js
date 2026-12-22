@@ -181,6 +181,27 @@ function buildSignupDeviceFingerprint() {
   return btoa(unescape(encodeURIComponent(parts.join('|')))).slice(0, 160);
 }
 
+async function recordSignupSecuritySnapshot() {
+  if (typeof firebase === 'undefined' || !firebase.functions) return;
+  const payload = {
+    timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+    screen: `${screen.width || 0}x${screen.height || 0}`,
+    platform: navigator.platform || '',
+    referrer: document.referrer || '',
+    page: window.location.pathname || '',
+    surface: 'web'
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const callable = firebase.app().functions('asia-southeast1').httpsCallable('recordSignupSecurity');
+      await callable(payload);
+      return;
+    } catch (error) {
+      console.warn('⚠️ Signup security record failed:', (error && error.message) || error);
+    }
+  }
+}
+
 async function checkSignupRateLimitGuard() {
   if (typeof firebase === 'undefined' || !firebase.functions) {
     return { allowed: true };
@@ -1595,6 +1616,9 @@ async function handleFormSubmission(event) {
       showInputGuideHint('Profile save is unavailable. Please refresh and try again.', 'SIGN UP FAILED', '⚠️');
       return;
     }
+
+    // Investigation snapshot. A failed write must not undo a saved profile.
+    await recordSignupSecuritySnapshot();
     
     // Show success overlay
     hideLoadingOverlay();

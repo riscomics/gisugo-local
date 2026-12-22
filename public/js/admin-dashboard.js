@@ -8665,6 +8665,11 @@ function normalizeUserForDisplay(id, data) {
         region: 'Loading...',
         city: 'Loading...',
         ipAddress: 'Loading...',
+        signupUserAgent: 'Loading...',
+        signupLanguage: 'Loading...',
+        signupTimezone: 'Loading...',
+        signupReferrer: 'Loading...',
+        locationSharedLabel: 'Loading...',
         phoneNumber: 'Loading...',
         gigsListed: 0,
         listedGigs: null,
@@ -8954,6 +8959,18 @@ function displayUserDetails(user) {
     if (desktopPhoneEl) desktopPhoneEl.textContent = user.phoneNumber || 'Loading...';
     const signupEl = document.getElementById('userSignupProvider');
     if (signupEl) signupEl.textContent = user.signupProviderLabel || 'Unknown';
+    const signupIpEl = document.getElementById('userSignupIp');
+    const signupTimezoneEl = document.getElementById('userSignupTimezone');
+    const signupLanguageEl = document.getElementById('userSignupLanguage');
+    const locationSharedEl = document.getElementById('userLocationShared');
+    const signupReferrerEl = document.getElementById('userSignupReferrer');
+    const signupBrowserEl = document.getElementById('userSignupBrowser');
+    if (signupIpEl) signupIpEl.textContent = user.ipAddress || 'Loading...';
+    if (signupTimezoneEl) signupTimezoneEl.textContent = user.signupTimezone || 'Loading...';
+    if (signupLanguageEl) signupLanguageEl.textContent = user.signupLanguage || 'Loading...';
+    if (locationSharedEl) locationSharedEl.textContent = user.locationSharedLabel || 'Loading...';
+    if (signupReferrerEl) signupReferrerEl.textContent = user.signupReferrer || 'Loading...';
+    if (signupBrowserEl) signupBrowserEl.textContent = user.signupUserAgent || 'Loading...';
     document.getElementById('userGigsListed').textContent = user.gigsListed;
     document.getElementById('userApplications').textContent = user.applications;
     const workerTermEl = document.getElementById('userWorkerTermTally');
@@ -8975,6 +8992,11 @@ function applyUserModerationExtras(user, extras) {
     user.region = extras.region || 'Not shared';
     user.city = 'Not tracked'; // no city-level capture pipeline exists, only region -- see submitSignupLocation
     user.ipAddress = extras.ipAddress || 'Not available';
+    user.signupUserAgent = extras.userAgent || 'Not available';
+    user.signupLanguage = extras.language || 'Not available';
+    user.signupTimezone = extras.timezone || 'Not available';
+    user.signupReferrer = extras.referrer || 'Not available';
+    user.locationSharedLabel = extras.locationShared === true ? 'Yes' : (extras.locationShared === false ? 'No' : 'Not available');
     user.phoneNumber = extras.phoneNumber || 'Not on file';
     user.gigsListed = extras.gigsListed;
     user.listedGigs = Array.isArray(extras.listedGigs) ? extras.listedGigs : [];
@@ -8988,12 +9010,24 @@ function applyUserModerationExtras(user, extras) {
     const applicationsEl = document.getElementById('userApplications');
     const ipEl = document.getElementById('userIpAddress');
     const phoneEl = document.getElementById('userPhoneNumber');
+    const signupIpEl = document.getElementById('userSignupIp');
+    const signupTimezoneEl = document.getElementById('userSignupTimezone');
+    const signupLanguageEl = document.getElementById('userSignupLanguage');
+    const locationSharedEl = document.getElementById('userLocationShared');
+    const signupReferrerEl = document.getElementById('userSignupReferrer');
+    const signupBrowserEl = document.getElementById('userSignupBrowser');
     if (regionEl) regionEl.textContent = dashboardLocationLabel(user.region);
     if (cityEl) cityEl.textContent = user.city;
     if (phoneEl) phoneEl.textContent = user.phoneNumber;
     if (gigsListedEl) gigsListedEl.textContent = user.gigsListed;
     if (applicationsEl) applicationsEl.textContent = user.applications;
     if (ipEl) ipEl.textContent = user.ipAddress;
+    if (signupIpEl) signupIpEl.textContent = user.ipAddress || 'Not available';
+    if (signupTimezoneEl) signupTimezoneEl.textContent = user.signupTimezone || 'Not available';
+    if (signupLanguageEl) signupLanguageEl.textContent = user.signupLanguage || 'Not available';
+    if (locationSharedEl) locationSharedEl.textContent = user.locationSharedLabel || 'Not available';
+    if (signupReferrerEl) signupReferrerEl.textContent = user.signupReferrer || 'Not available';
+    if (signupBrowserEl) signupBrowserEl.textContent = user.signupUserAgent || 'Not available';
 
     // Mobile overlay has no per-field IDs (its body is a single
     // regenerated HTML blob) -- if it's currently open on this same
@@ -10336,6 +10370,36 @@ function showUserDetailOverlay(user) {
                 <div class="user-info-item">
                     <div class="user-info-label">SIGNED UP WITH:</div>
                     <div class="user-info-value">${escapeHtml(String(user.signupProviderLabel || 'Unknown'))}</div>
+                </div>
+            </div>
+            <div class="user-info-row">
+                <div class="user-info-item">
+                    <div class="user-info-label">SIGNUP IP:</div>
+                    <div class="user-info-value">${escapeHtml(String(user.ipAddress || 'Loading...'))}</div>
+                </div>
+                <div class="user-info-item">
+                    <div class="user-info-label">TIMEZONE:</div>
+                    <div class="user-info-value">${escapeHtml(String(user.signupTimezone || 'Loading...'))}</div>
+                </div>
+            </div>
+            <div class="user-info-row">
+                <div class="user-info-item">
+                    <div class="user-info-label">LANGUAGE:</div>
+                    <div class="user-info-value">${escapeHtml(String(user.signupLanguage || 'Loading...'))}</div>
+                </div>
+                <div class="user-info-item">
+                    <div class="user-info-label">LOCATION SHARED:</div>
+                    <div class="user-info-value">${escapeHtml(String(user.locationSharedLabel || 'Loading...'))}</div>
+                </div>
+            </div>
+            <div class="user-info-row">
+                <div class="user-info-item">
+                    <div class="user-info-label">REFERRER:</div>
+                    <div class="user-info-value">${escapeHtml(String(user.signupReferrer || 'Loading...'))}</div>
+                </div>
+                <div class="user-info-item">
+                    <div class="user-info-label">BROWSER:</div>
+                    <div class="user-info-value">${escapeHtml(String(user.signupUserAgent || 'Loading...'))}</div>
                 </div>
             </div>
             <div class="user-info-row">
