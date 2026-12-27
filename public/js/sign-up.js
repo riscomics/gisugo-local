@@ -67,6 +67,15 @@ const SIGNUP_I18N = {
     phoneLabel: 'Phone Number *',
     phoneNote: '📞 Required. Gisugo customers can only contact workers with phone numbers.',
     phoneConsent: 'By continuing, you agree your phone number may be shared with a customer when you apply for or are hired for their gig.',
+    intlPhoneWarn: 'Check this number carefully. A verification code will be sent by SMS.',
+    intlPhoneTitle: 'Verify your phone',
+    intlPhoneBody: 'Enter the 6-digit code sent to your phone.',
+    intlPhoneConfirm: 'Verify',
+    intlPhoneResend: 'Resend code',
+    intlPhoneCancel: 'Cancel',
+    intlPhoneCancelled: 'Phone verification cancelled.',
+    intlPhoneWait: 'Wait before requesting another code.',
+    intlPhoneResent: 'A new code was sent.',
     emailOptionalLabel: 'Email Address (Optional)'
   },
   bisaya: {
@@ -116,6 +125,15 @@ const SIGNUP_I18N = {
     phoneLabel: 'Phone Number *',
     phoneNote: '📞 Kinahanglan. Ang mga customer sa Gisugo makakontak ra sa mga worker nga naay phone number.',
     phoneConsent: 'Sa pagpadayon, mouyon ka nga ang imong phone number mahimong i-share sa customer kung mo-apply ka o na-hire para sa ilang gig.',
+    intlPhoneWarn: 'Susiha ug tarong kining numeroa. Padad-an kag verification code pinaagi sa SMS.',
+    intlPhoneTitle: 'I-verify ang imong phone',
+    intlPhoneBody: 'Ibutang ang 6-digit code nga gipadala sa imong phone.',
+    intlPhoneConfirm: 'I-verify',
+    intlPhoneResend: 'I-resend ang code',
+    intlPhoneCancel: 'Kanselahon',
+    intlPhoneCancelled: 'Gikanselar ang phone verification.',
+    intlPhoneWait: 'Hulat una mohangyo og lain nga code.',
+    intlPhoneResent: 'Na-send ang bag-ong code.',
     emailOptionalLabel: 'Email Address (Opsyonal)'
   },
   tagalog: {
@@ -165,6 +183,15 @@ const SIGNUP_I18N = {
     phoneLabel: 'Phone Number *',
     phoneNote: '📞 Kailangan. Ang mga customer ng Gisugo ay makakakontak lang sa mga worker na may phone number.',
     phoneConsent: 'Sa pagpapatuloy, sumasang-ayon ka na maaaring ibahagi ang phone number mo sa isang customer kapag nag-apply ka o na-hire para sa kanilang gig.',
+    intlPhoneWarn: 'Suriing mabuti ang numerong ito. Magpapadala ng verification code sa SMS.',
+    intlPhoneTitle: 'I-verify ang phone mo',
+    intlPhoneBody: 'Ilagay ang 6-digit code na ipinadala sa phone mo.',
+    intlPhoneConfirm: 'I-verify',
+    intlPhoneResend: 'Ipadala muli ang code',
+    intlPhoneCancel: 'Kanselahin',
+    intlPhoneCancelled: 'Kinansela ang phone verification.',
+    intlPhoneWait: 'Maghintay bago humingi ng panibagong code.',
+    intlPhoneResent: 'Naipadala ang bagong code.',
     emailOptionalLabel: 'Email Address (Opsyonal)'
   }
 };
@@ -391,6 +418,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   initializeGoogleSignIn();
   initializeFacebookSignIn();
   initializePhonePasswordSignup();
+  initializeInternationalPhoneWarning();
   checkPendingAuth(); // Check if redirected from login with pending auth
   checkExistingAuthUser(); // Check if user is already authenticated
   if (typeof getPublicPlatformPolicy === 'function') {
@@ -1429,6 +1457,37 @@ async function handleFormSubmission(event) {
         return;
       }
 
+      if (typeof needsInternationalPhoneSms === 'function' && needsInternationalPhoneSms(countryCode)) {
+        const normalizedIntl = typeof normalizePhoneNumber === 'function'
+          ? normalizePhoneNumber(rawPhone, countryCode)
+          : '';
+        if (!normalizedIntl) {
+          hideLoadingOverlay();
+          isSigningUp = false;
+          showError('phone', 'Please enter a valid phone number.');
+          return;
+        }
+        hideLoadingOverlay();
+        const verified = await promptInternationalPhoneSms(normalizedIntl, {
+          title: tSignup('intlPhoneTitle'),
+          body: tSignup('intlPhoneBody'),
+          confirm: tSignup('intlPhoneConfirm'),
+          resend: tSignup('intlPhoneResend'),
+          cancel: tSignup('intlPhoneCancel'),
+          cancelled: tSignup('intlPhoneCancelled'),
+          wait: tSignup('intlPhoneWait'),
+          resent: tSignup('intlPhoneResent')
+        });
+        if (!verified || !verified.success) {
+          isSigningUp = false;
+          if (!verified || !verified.cancelled) {
+            showInputGuideHint((verified && verified.message) || 'Phone verification failed.', 'PHONE CHECK', '📱');
+          }
+          return;
+        }
+        showLoadingOverlay();
+      }
+
       const created = await signUpWithPhonePassword(rawPhone, password, countryCode);
       if (!created || !created.success) {
         hideLoadingOverlay();
@@ -1923,6 +1982,21 @@ function maybeShowNativeAppSignupPrompt() {
   });
   overlay.classList.add('show');
   overlay.setAttribute('aria-hidden', 'false');
+}
+
+function initializeInternationalPhoneWarning() {
+  const phoneInput = document.getElementById('phone');
+  const countrySelect = document.getElementById('phone-country');
+  if (!phoneInput) return;
+  const maybeWarn = () => {
+    if (signupMode !== 'phone_password') return;
+    const countryCode = (countrySelect && countrySelect.value) || '+63';
+    if (typeof needsInternationalPhoneSms !== 'function' || !needsInternationalPhoneSms(countryCode)) return;
+    const raw = String(phoneInput.value || '').trim();
+    if (!raw) return;
+    showInputGuideHint(tSignup('intlPhoneWarn'), 'CHECK YOUR NUMBER', '📱');
+  };
+  phoneInput.addEventListener('blur', maybeWarn);
 }
 
 function initializePhonePasswordSignup() {

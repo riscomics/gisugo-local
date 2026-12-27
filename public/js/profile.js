@@ -2656,6 +2656,19 @@ function populateEditProfileForm() {
         phoneInput.value = parsed.digits;
       }).catch(() => {});
     }
+    if (phoneInput.dataset.intlSmsWarn !== '1') {
+      phoneInput.dataset.intlSmsWarn = '1';
+      phoneInput.addEventListener('blur', () => {
+        if (typeof currentUserUsesPhonePassword !== 'function' || !currentUserUsesPhonePassword()) return;
+        const code = phoneCountrySelect.value || '+63';
+        if (typeof needsInternationalPhoneSms !== 'function' || !needsInternationalPhoneSms(code)) return;
+        const nextPhone = buildEditPhoneNumber();
+        if (!nextPhone || nextPhone === editProfileLoadedPhone) return;
+        if (typeof showLinkModal === 'function') {
+          showLinkModal('warning', 'Check your number', 'Check this number carefully. A verification code will be sent by SMS.');
+        }
+      });
+    }
   }
   if (aboutMeTextarea && profile.userSummary) {
     aboutMeTextarea.value = profile.userSummary;
@@ -2985,6 +2998,37 @@ async function saveProfileChanges() {
         }
       }
       
+      if (
+        phoneNumber &&
+        phoneNumber !== editProfileLoadedPhone &&
+        typeof currentUserUsesPhonePassword === 'function' &&
+        currentUserUsesPhonePassword() &&
+        typeof needsInternationalPhoneSms === 'function' &&
+        needsInternationalPhoneSms(phoneCountry) &&
+        typeof promptInternationalPhoneSms === 'function'
+      ) {
+        hideSavingModal();
+        const verified = await promptInternationalPhoneSms(phoneNumber, {
+          title: 'Verify your phone',
+          body: 'Enter the 6-digit code sent to your phone.',
+          confirm: 'Verify',
+          resend: 'Resend code',
+          cancel: 'Cancel',
+          cancelled: 'Phone verification cancelled.',
+          wait: 'Wait before requesting another code.',
+          resent: 'A new code was sent.'
+        });
+        if (!verified || !verified.success) {
+          if (!verified || !verified.cancelled) {
+            const failMsg = (verified && verified.message) || 'Phone verification failed.';
+            if (typeof showLinkModal === 'function') showLinkModal('warning', 'Phone not saved', failMsg);
+            else alert(failMsg);
+          }
+          return;
+        }
+        showSavingModal();
+      }
+
       if (typeof savePrivatePhone === 'function') {
         const phoneResult = await savePrivatePhone(userId, phoneNumber);
         if (!phoneResult || phoneResult.success === false) {

@@ -2646,6 +2646,175 @@ window.createUserProfile = createUserProfile;
 window.getUserProfile = getUserProfile;
 window.updateUserProfile = updateUserProfile;
 window.savePrivatePhone = savePrivatePhone;
+
+// International phone+password SMS check. Uses a secondary Auth app so the
+// main login session is never replaced by a temporary phone-auth user.
+// Login itself stays phone + password and does not send an SMS.
+let intlPhoneVerifyConfirmation = null;
+let intlPhoneVerifySentAt = 0;
+
+function needsInternationalPhoneSms(countryCode) {
+  return String(countryCode || '+63') !== '+63';
+}
+
+function currentUserUsesPhonePassword() {
+  try {
+    const user = firebase.auth().currentUser;
+    const email = String((user && user.email) || '');
+    return email.endsWith('@' + PHONE_SYNTHETIC_EMAIL_DOMAIN);
+  } catch (e) {
+    return false;
+  }
+}
+
+function getPhoneVerifyAuth() {
+  const existing = firebase.apps.find((app) => app.name === 'phoneVerify');
+  const app = existing || firebase.initializeApp(firebase.app().options, 'phoneVerify');
+  return app.auth();
+}
+
+function ensureIntlSmsRecaptchaHost() {
+  let host = document.getElementById('intlSmsRecaptcha');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'intlSmsRecaptcha';
+    document.body.appendChild(host);
+  }
+  return host;
+}
+
+async function sendInternationalPhoneSms(e164Phone) {
+  const phone = String(e164Phone || '').trim();
+  if (!phone || phone.startsWith('+63')) {
+    return { success: false, message: 'SMS verification is only for non-Philippine numbers.' };
+  }
+  if (typeof firebase === 'undefined' || !firebase.auth) {
+    return { success: false, message: 'SMS verification is unavailable. Please try again.' };
+  }
+  try {
+    ensureIntlSmsRecaptchaHost();
+    const verifyAuth = getPhoneVerifyAuth();
+    if (window.__intlSmsRecaptcha) {
+      try { window.__intlSmsRecaptcha.clear(); } catch (e) {}
+      window.__intlSmsRecaptcha = null;
+    }
+    window.__intlSmsRecaptcha = new firebase.auth.RecaptchaVerifier('intlSmsRecaptcha', {
+      size: 'invisible'
+    }, verifyAuth);
+    intlPhoneVerifyConfirmation = await verifyAuth.signInWithPhoneNumber(phone, window.__intlSmsRecaptcha);
+    intlPhoneVerifySentAt = Date.now();
+    return { success: true };
+  } catch (error) {
+    console.error('❌ International SMS send failed:', (error && error.code) || error);
+    const code = (error && error.code) || '';
+    let message = 'Could not send the verification code. Please try again.';
+    if (code === 'auth/too-many-requests') message = 'Too many code requests. Please wait and try again.';
+    if (code === 'auth/invalid-phone-number') message = 'Please enter a valid phone number.';
+    if (code === 'auth/captcha-check-failed') message = 'Phone check failed. Please try again.';
+    return { success: false, message: message };
+  }
+}
+
+async function confirmInternationalPhoneSms(code) {
+  const typed = String(code || '').trim();
+  if (!intlPhoneVerifyConfirmation) {
+    return { success: false, message: 'Send a verification code first.' };
+  }
+  if (!/^\d{6}$/.test(typed)) {
+    return { success: false, message: 'Enter the 6-digit code.' };
+  }
+  try {
+    const cred = await intlPhoneVerifyConfirmation.confirm(typed);
+    const tempUser = cred && cred.user;
+    if (tempUser) {
+      let hasProfile = false;
+      try {
+        const snap = await firebase.firestore().collection('users').doc(tempUser.uid).get();
+        hasProfile = !!(snap && snap.exists);
+      } catch (e) {
+        hasProfile = true;
+      }
+      if (hasProfile) {
+        try { await getPhoneVerifyAuth().signOut(); } catch (e) {}
+        return { success: false, message: 'Could not finish phone verification. Please try again.' };
+      }
+      try { await tempUser.delete(); } catch (deleteError) {
+        console.warn('⚠️ Temporary phone verification user was not deleted:', deleteError);
+      }
+    }
+    try { await getPhoneVerifyAuth().signOut(); } catch (e) {}
+    intlPhoneVerifyConfirmation = null;
+    return { success: true };
+  } catch (error) {
+    const codeName = (error && error.code) || '';
+    let message = 'That code did not match. Please try again.';
+    if (codeName === 'auth/code-expired') message = 'That code expired. Send a new code.';
+    return { success: false, message: message };
+  }
+}
+
+function promptInternationalPhoneSms(e164Phone, copy) {
+  const text = copy || {};
+  return new Promise(async (resolve) => {
+    const sent = await sendInternationalPhoneSms(e164Phone);
+    if (!sent.success) {
+      resolve(sent);
+      return;
+    }
+
+    const overlay = document.createElement('div');
+    overlay.id = 'intlSmsOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,0.72);';
+    overlay.innerHTML = `
+      <div style="width:min(92vw,360px);box-sizing:border-box;background:#0f172a;border:1px solid rgba(130,148,177,0.35);border-radius:16px;padding:20px;color:#f8fafc;font-family:Arial,Helvetica,sans-serif;text-align:center;">
+        <div style="font-weight:800;margin-bottom:8px;">${text.title || 'Verify your phone'}</div>
+        <div style="font-size:14px;line-height:1.4;margin-bottom:12px;">${text.body || 'Enter the 6-digit code sent to your phone.'}</div>
+        <input id="intlSmsCodeInput" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(130,148,177,0.35);background:#111827;color:#f8fafc;text-align:center;font-size:1.3rem;letter-spacing:6px;">
+        <div id="intlSmsError" style="display:none;color:#fca5a5;font-size:0.85rem;margin-top:8px;"></div>
+        <button type="button" id="intlSmsConfirmBtn" style="width:100%;margin-top:12px;padding:12px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;">${text.confirm || 'Verify'}</button>
+        <button type="button" id="intlSmsResendBtn" style="width:100%;margin-top:8px;padding:10px;border:none;background:transparent;color:#93c5fd;font-weight:700;">${text.resend || 'Resend code'}</button>
+        <button type="button" id="intlSmsCancelBtn" style="width:100%;margin-top:4px;padding:10px;border:none;background:transparent;color:#94a3b8;">${text.cancel || 'Cancel'}</button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const errorEl = overlay.querySelector('#intlSmsError');
+    const showError = (message) => {
+      errorEl.style.display = 'block';
+      errorEl.textContent = message;
+    };
+    const close = (result) => {
+      overlay.remove();
+      resolve(result);
+    };
+
+    overlay.querySelector('#intlSmsCancelBtn').addEventListener('click', () => {
+      close({ success: false, cancelled: true, message: text.cancelled || 'Phone verification cancelled.' });
+    });
+    overlay.querySelector('#intlSmsConfirmBtn').addEventListener('click', async () => {
+      const result = await confirmInternationalPhoneSms(overlay.querySelector('#intlSmsCodeInput').value);
+      if (!result.success) {
+        showError(result.message);
+        return;
+      }
+      close({ success: true });
+    });
+    overlay.querySelector('#intlSmsResendBtn').addEventListener('click', async () => {
+      const waitMs = 60000 - (Date.now() - intlPhoneVerifySentAt);
+      if (waitMs > 0) {
+        showError((text.wait || 'Wait before requesting another code.') + ' ' + Math.ceil(waitMs / 1000) + 's');
+        return;
+      }
+      const resent = await sendInternationalPhoneSms(e164Phone);
+      if (!resent.success) showError(resent.message);
+      else showError(text.resent || 'A new code was sent.');
+    });
+  });
+}
+
+window.needsInternationalPhoneSms = needsInternationalPhoneSms;
+window.currentUserUsesPhonePassword = currentUserUsesPhonePassword;
+window.promptInternationalPhoneSms = promptInternationalPhoneSms;
 window.getPrivatePhone = getPrivatePhone;
 window.getLocationShareState = getLocationShareState;
 window.disableLocationSharing = disableLocationSharing;
