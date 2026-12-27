@@ -69,6 +69,7 @@ const SIGNUP_I18N = {
     phoneConsent: 'By continuing, you agree your phone number may be shared with a customer when you apply for or are hired for their gig.',
     intlPhoneWarnTitle: 'CHECK YOUR NUMBER CAREFULLY',
     intlPhoneWarn: 'A verification code will be sent by SMS.',
+    intlPhoneOkay: 'OKAY',
     intlPhoneTitle: 'Verify your phone',
     intlPhoneBody: 'Enter the 6-digit code sent to your phone.',
     intlPhoneConfirm: 'Verify',
@@ -128,6 +129,7 @@ const SIGNUP_I18N = {
     phoneConsent: 'Sa pagpadayon, mouyon ka nga ang imong phone number mahimong i-share sa customer kung mo-apply ka o na-hire para sa ilang gig.',
     intlPhoneWarnTitle: 'SUSIHA UG TARONG ANG NUMERO',
     intlPhoneWarn: 'Padad-an kag verification code pinaagi sa SMS.',
+    intlPhoneOkay: 'OKAY',
     intlPhoneTitle: 'I-verify ang imong phone',
     intlPhoneBody: 'Ibutang ang 6-digit code nga gipadala sa imong phone.',
     intlPhoneConfirm: 'I-verify',
@@ -187,6 +189,7 @@ const SIGNUP_I18N = {
     phoneConsent: 'Sa pagpapatuloy, sumasang-ayon ka na maaaring ibahagi ang phone number mo sa isang customer kapag nag-apply ka o na-hire para sa kanilang gig.',
     intlPhoneWarnTitle: 'SURIING MABUTI ANG NUMERO',
     intlPhoneWarn: 'Magpapadala ng verification code sa SMS.',
+    intlPhoneOkay: 'OKAY',
     intlPhoneTitle: 'I-verify ang phone mo',
     intlPhoneBody: 'Ilagay ang 6-digit code na ipinadala sa phone mo.',
     intlPhoneConfirm: 'I-verify',
@@ -1987,6 +1990,33 @@ function maybeShowNativeAppSignupPrompt() {
   overlay.setAttribute('aria-hidden', 'false');
 }
 
+function showInternationalPhoneWarning() {
+  let overlay = document.getElementById('intlPhoneWarnOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'intlPhoneWarnOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:11000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,0.55);';
+    document.body.appendChild(overlay);
+  }
+  overlay.innerHTML = `
+    <div style="width:min(88vw,360px);padding:8px;border-radius:16px;background:repeating-linear-gradient(135deg,#facc15 0 10px,#111827 10px 20px);box-shadow:0 0 0 2px rgba(250,204,21,0.55),0 20px 40px rgba(0,0,0,0.45);">
+      <div style="background:linear-gradient(180deg, rgba(127, 29, 29, 0.98), rgba(69, 10, 10, 0.98)); border:1px solid rgba(248,113,113,0.7); border-radius:12px; padding:12px 14px 14px; color:#fee2e2; text-align:center;">
+        <div style="font-size:30px; line-height:1; margin-bottom:6px;">📱</div>
+        <div style="font-size:12px; font-weight:800; letter-spacing:0.08em; margin-bottom:8px;">${tSignup('intlPhoneWarnTitle')}</div>
+        <div style="font-size:14px; font-weight:600; line-height:1.38; margin-bottom:12px;">${tSignup('intlPhoneWarn')}</div>
+        <button type="button" id="intlPhoneWarnOkay" style="min-width:120px;padding:10px 18px;border:none;border-radius:8px;background:#facc15;color:#111827;font-weight:800;cursor:pointer;">${tSignup('intlPhoneOkay')}</button>
+      </div>
+    </div>
+  `;
+  overlay.style.display = 'flex';
+  const okayBtn = document.getElementById('intlPhoneWarnOkay');
+  if (okayBtn) {
+    okayBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+  }
+}
+
 function initializeInternationalPhoneWarning() {
   const phoneInput = document.getElementById('phone');
   const countrySelect = document.getElementById('phone-country');
@@ -1997,7 +2027,7 @@ function initializeInternationalPhoneWarning() {
     if (typeof needsInternationalPhoneSms !== 'function' || !needsInternationalPhoneSms(countryCode)) return;
     const raw = String(phoneInput.value || '').trim();
     if (!raw) return;
-    showInputGuideHint(tSignup('intlPhoneWarn'), tSignup('intlPhoneWarnTitle'), '📱');
+    showInternationalPhoneWarning();
   };
   phoneInput.addEventListener('blur', maybeWarn);
 }
