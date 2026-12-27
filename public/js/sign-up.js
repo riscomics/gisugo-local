@@ -67,7 +67,8 @@ const SIGNUP_I18N = {
     phoneLabel: 'Phone Number *',
     phoneNote: '📞 Required. Gisugo customers can only contact workers with phone numbers.',
     phoneConsent: 'By continuing, you agree your phone number may be shared with a customer when you apply for or are hired for their gig.',
-    intlPhoneWarn: 'Check this number carefully. A verification code will be sent by SMS.',
+    intlPhoneWarnTitle: 'CHECK YOUR NUMBER CAREFULLY',
+    intlPhoneWarn: 'A verification code will be sent by SMS.',
     intlPhoneTitle: 'Verify your phone',
     intlPhoneBody: 'Enter the 6-digit code sent to your phone.',
     intlPhoneConfirm: 'Verify',
@@ -125,7 +126,8 @@ const SIGNUP_I18N = {
     phoneLabel: 'Phone Number *',
     phoneNote: '📞 Kinahanglan. Ang mga customer sa Gisugo makakontak ra sa mga worker nga naay phone number.',
     phoneConsent: 'Sa pagpadayon, mouyon ka nga ang imong phone number mahimong i-share sa customer kung mo-apply ka o na-hire para sa ilang gig.',
-    intlPhoneWarn: 'Susiha ug tarong kining numeroa. Padad-an kag verification code pinaagi sa SMS.',
+    intlPhoneWarnTitle: 'SUSIHA UG TARONG ANG NUMERO',
+    intlPhoneWarn: 'Padad-an kag verification code pinaagi sa SMS.',
     intlPhoneTitle: 'I-verify ang imong phone',
     intlPhoneBody: 'Ibutang ang 6-digit code nga gipadala sa imong phone.',
     intlPhoneConfirm: 'I-verify',
@@ -183,7 +185,8 @@ const SIGNUP_I18N = {
     phoneLabel: 'Phone Number *',
     phoneNote: '📞 Kailangan. Ang mga customer ng Gisugo ay makakakontak lang sa mga worker na may phone number.',
     phoneConsent: 'Sa pagpapatuloy, sumasang-ayon ka na maaaring ibahagi ang phone number mo sa isang customer kapag nag-apply ka o na-hire para sa kanilang gig.',
-    intlPhoneWarn: 'Suriing mabuti ang numerong ito. Magpapadala ng verification code sa SMS.',
+    intlPhoneWarnTitle: 'SURIING MABUTI ANG NUMERO',
+    intlPhoneWarn: 'Magpapadala ng verification code sa SMS.',
     intlPhoneTitle: 'I-verify ang phone mo',
     intlPhoneBody: 'Ilagay ang 6-digit code na ipinadala sa phone mo.',
     intlPhoneConfirm: 'I-verify',
@@ -1994,7 +1997,7 @@ function initializeInternationalPhoneWarning() {
     if (typeof needsInternationalPhoneSms !== 'function' || !needsInternationalPhoneSms(countryCode)) return;
     const raw = String(phoneInput.value || '').trim();
     if (!raw) return;
-    showInputGuideHint(tSignup('intlPhoneWarn'), 'CHECK YOUR NUMBER', '📱');
+    showInputGuideHint(tSignup('intlPhoneWarn'), tSignup('intlPhoneWarnTitle'), '📱');
   };
   phoneInput.addEventListener('blur', maybeWarn);
 }
