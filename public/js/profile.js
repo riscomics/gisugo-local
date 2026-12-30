@@ -2665,7 +2665,7 @@ function populateEditProfileForm() {
         const nextPhone = buildEditPhoneNumber();
         if (!nextPhone || nextPhone === editProfileLoadedPhone) return;
         if (typeof showLinkModal === 'function') {
-          showLinkModal('warning', 'Check your number carefully', 'A verification code will be sent by SMS.');
+          showLinkModal('warning', 'Check phone number carefully', 'A verification code will be sent by SMS.');
         }
       });
     }
