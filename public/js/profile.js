@@ -2658,12 +2658,15 @@ function populateEditProfileForm() {
     }
     if (phoneInput.dataset.intlSmsWarn !== '1') {
       phoneInput.dataset.intlSmsWarn = '1';
+      let warnedPhoneKey = '';
       phoneInput.addEventListener('blur', () => {
         if (typeof currentUserUsesPhonePassword !== 'function' || !currentUserUsesPhonePassword()) return;
         const code = phoneCountrySelect.value || '+63';
         if (typeof needsInternationalPhoneSms !== 'function' || !needsInternationalPhoneSms(code)) return;
         const nextPhone = buildEditPhoneNumber();
         if (!nextPhone || nextPhone === editProfileLoadedPhone) return;
+        if (nextPhone === warnedPhoneKey) return;
+        warnedPhoneKey = nextPhone;
         if (typeof showLinkModal === 'function') {
           showLinkModal('warning', 'Check phone number carefully', 'A verification code will be sent by SMS.');
         }

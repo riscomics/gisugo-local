@@ -2019,12 +2019,16 @@ function initializeInternationalPhoneWarning() {
   const phoneInput = document.getElementById('phone');
   const countrySelect = document.getElementById('phone-country');
   if (!phoneInput) return;
+  let warnedPhoneKey = '';
   const maybeWarn = () => {
     if (signupMode !== 'phone_password') return;
     const countryCode = (countrySelect && countrySelect.value) || '+63';
     if (typeof needsInternationalPhoneSms !== 'function' || !needsInternationalPhoneSms(countryCode)) return;
     const raw = String(phoneInput.value || '').trim();
     if (!raw) return;
+    const phoneKey = countryCode + '|' + raw;
+    if (phoneKey === warnedPhoneKey) return;
+    warnedPhoneKey = phoneKey;
     showInternationalPhoneWarning();
   };
   phoneInput.addEventListener('blur', maybeWarn);
