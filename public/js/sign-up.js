@@ -1999,13 +1999,11 @@ function showInternationalPhoneWarning() {
     document.body.appendChild(overlay);
   }
   overlay.innerHTML = `
-    <div style="width:min(88vw,360px);padding:8px;border-radius:16px;background:repeating-linear-gradient(135deg,#facc15 0 10px,#111827 10px 20px);box-shadow:0 0 0 2px rgba(250,204,21,0.55),0 20px 40px rgba(0,0,0,0.45);">
-      <div style="background:linear-gradient(180deg, rgba(127, 29, 29, 0.98), rgba(69, 10, 10, 0.98)); border:1px solid rgba(248,113,113,0.7); border-radius:12px; padding:12px 14px 14px; color:#fee2e2; text-align:center;">
-        <div style="font-size:30px; line-height:1; margin-bottom:6px;">📱</div>
-        <div style="font-size:12px; font-weight:800; letter-spacing:0.08em; margin-bottom:8px;">${tSignup('intlPhoneWarnTitle')}</div>
-        <div style="font-size:14px; font-weight:600; line-height:1.38; margin-bottom:12px;">${tSignup('intlPhoneWarn')}</div>
-        <button type="button" id="intlPhoneWarnOkay" style="min-width:120px;padding:10px 18px;border:none;border-radius:8px;background:#facc15;color:#111827;font-weight:800;cursor:pointer;">${tSignup('intlPhoneOkay')}</button>
-      </div>
+    <div style="width:min(88vw,360px);box-sizing:border-box;background:#0f172a;border:1px solid rgba(148,163,184,0.45);border-radius:16px;padding:20px 18px 16px;color:#e2e8f0;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,0.35);font-family:Arial,Helvetica,sans-serif;">
+      <div style="width:42px;height:42px;margin:0 auto 12px;border-radius:50%;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;">📱</div>
+      <div style="font-size:13px;font-weight:800;letter-spacing:0.06em;color:#f8fafc;margin-bottom:8px;">${tSignup('intlPhoneWarnTitle')}</div>
+      <div style="font-size:14px;font-weight:500;line-height:1.45;color:#cbd5e1;margin-bottom:16px;">${tSignup('intlPhoneWarn')}</div>
+      <button type="button" id="intlPhoneWarnOkay" style="min-width:120px;padding:10px 18px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">${tSignup('intlPhoneOkay')}</button>
     </div>
   `;
   overlay.style.display = 'flex';
