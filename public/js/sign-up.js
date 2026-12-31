@@ -2079,7 +2079,13 @@ function initializePhonePasswordSignup() {
     signupMode = 'phone_password';
     const basic = document.getElementById('signupSectionBasic');
     if (basic) basic.classList.remove('is-collapsed');
-    passwordGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const nameField = document.getElementById('fullName');
+    if (nameField) {
+      nameField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { nameField.focus({ preventScroll: true }); } catch (e) { nameField.focus(); }
+    } else {
+      passwordGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   toggleBtn.addEventListener('click', function() {
