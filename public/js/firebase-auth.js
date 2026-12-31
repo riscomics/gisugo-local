@@ -2759,10 +2759,38 @@ async function confirmInternationalPhoneSms(code) {
   }
 }
 
+function ensureIntlSmsHourglassSpinStyle() {
+  if (document.getElementById('intlSmsHourglassSpinStyle')) return;
+  const spinStyle = document.createElement('style');
+  spinStyle.id = 'intlSmsHourglassSpinStyle';
+  spinStyle.textContent = '@keyframes intlSmsHourglassSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}#intlSmsHourglass,#intlSmsWaitHourglass{display:inline-block;animation:intlSmsHourglassSpin 1s linear infinite;transform-origin:center center;}';
+  document.head.appendChild(spinStyle);
+}
+
+function showIntlSmsWaitOverlay() {
+  ensureIntlSmsHourglassSpinStyle();
+  let wait = document.getElementById('intlSmsWaitOverlay');
+  if (!wait) {
+    wait = document.createElement('div');
+    wait.id = 'intlSmsWaitOverlay';
+    wait.style.cssText = 'position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.72);';
+    wait.innerHTML = '<div id="intlSmsWaitHourglass" style="font-size:3rem;line-height:1;" aria-hidden="true">⌛</div>';
+    document.body.appendChild(wait);
+  }
+  wait.style.display = 'flex';
+}
+
+function hideIntlSmsWaitOverlay() {
+  const wait = document.getElementById('intlSmsWaitOverlay');
+  if (wait) wait.remove();
+}
+
 function promptInternationalPhoneSms(e164Phone, copy) {
   const text = copy || {};
   return new Promise(async (resolve) => {
+    showIntlSmsWaitOverlay();
     const sent = await sendInternationalPhoneSms(e164Phone);
+    hideIntlSmsWaitOverlay();
     if (!sent.success) {
       resolve(sent);
       return;
@@ -2802,12 +2830,7 @@ function promptInternationalPhoneSms(e164Phone, copy) {
     const resendBtn = overlay.querySelector('#intlSmsResendBtn');
     const cancelBtn = overlay.querySelector('#intlSmsCancelBtn');
     const hourglassEl = overlay.querySelector('#intlSmsHourglass');
-    if (hourglassEl && !document.getElementById('intlSmsHourglassSpinStyle')) {
-      const spinStyle = document.createElement('style');
-      spinStyle.id = 'intlSmsHourglassSpinStyle';
-      spinStyle.textContent = '@keyframes intlSmsHourglassSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}#intlSmsHourglass{display:inline-block;animation:intlSmsHourglassSpin 1s linear infinite;transform-origin:center center;}';
-      document.head.appendChild(spinStyle);
-    }
+    if (hourglassEl) ensureIntlSmsHourglassSpinStyle();
     const setSmsBusy = (busy) => {
       if (hourglassEl) {
         hourglassEl.style.display = busy ? 'inline-block' : 'none';
