@@ -1502,7 +1502,7 @@ async function handleFormSubmission(event) {
           showError('phone', 'This phone number is already registered.');
           const phoneEl = document.getElementById('phone');
           if (phoneEl) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          showSignupStayHint('SIGN UP ERROR!', 'This phone number is already registered.\nTry a different number or try logging in instead.', 'ℹ️');
+          showSignupStayHint('SIGN UP ERROR!', 'This phone number is already registered.\nTry a different number or try login instead.', 'ℹ️');
           return;
         }
         showInputGuideHint((created && created.message) || 'Could not create your account. Please try again.', 'SIGN UP', 'ℹ️');
@@ -1553,7 +1553,7 @@ async function handleFormSubmission(event) {
       const phoneEl = document.getElementById('phone');
       if (phoneEl) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (/already registered/i.test(phoneMsg)) {
-        showSignupStayHint('SIGN UP ERROR!', 'This phone number is already registered.\nTry a different number or try logging in instead.', 'ℹ️');
+        showSignupStayHint('SIGN UP ERROR!', 'This phone number is already registered.\nTry a different number or try login instead.', 'ℹ️');
       } else {
         showInputGuideHint(phoneMsg, 'SIGN UP', 'ℹ️');
       }

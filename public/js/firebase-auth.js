@@ -2777,6 +2777,7 @@ function promptInternationalPhoneSms(e164Phone, copy) {
         <div style="font-size:14px;line-height:1.4;margin-bottom:12px;">${text.body || 'Enter the 6-digit code sent to your phone.'}</div>
         <input id="intlSmsCodeInput" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(130,148,177,0.35);background:#111827;color:#f8fafc;text-align:center;font-size:1.3rem;letter-spacing:6px;">
         <div id="intlSmsError" style="display:none;color:#fca5a5;font-size:0.85rem;margin-top:8px;"></div>
+        <div id="intlSmsHourglass" style="display:none;margin-top:14px;font-size:2.4rem;line-height:1;" aria-hidden="true">⌛</div>
         <button type="button" id="intlSmsConfirmBtn" style="width:100%;margin-top:12px;padding:12px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;">${text.confirm || 'Verify'}</button>
         <button type="button" id="intlSmsResendBtn" style="width:100%;margin-top:8px;padding:10px;border:none;background:transparent;color:#93c5fd;font-weight:700;">${text.resend || 'Resend code'}</button>
         <button type="button" id="intlSmsCancelBtn" style="width:100%;margin-top:4px;padding:10px;border:none;background:transparent;color:#94a3b8;">${text.cancel || 'Cancel'}</button>
@@ -2797,9 +2798,31 @@ function promptInternationalPhoneSms(e164Phone, copy) {
     overlay.querySelector('#intlSmsCancelBtn').addEventListener('click', () => {
       close({ success: false, cancelled: true, message: text.cancelled || 'Phone verification cancelled.' });
     });
-    overlay.querySelector('#intlSmsConfirmBtn').addEventListener('click', async () => {
+    const confirmBtn = overlay.querySelector('#intlSmsConfirmBtn');
+    const resendBtn = overlay.querySelector('#intlSmsResendBtn');
+    const cancelBtn = overlay.querySelector('#intlSmsCancelBtn');
+    const hourglassEl = overlay.querySelector('#intlSmsHourglass');
+    if (hourglassEl && !document.getElementById('intlSmsHourglassSpinStyle')) {
+      const spinStyle = document.createElement('style');
+      spinStyle.id = 'intlSmsHourglassSpinStyle';
+      spinStyle.textContent = '@keyframes intlSmsHourglassSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}#intlSmsHourglass{display:inline-block;animation:intlSmsHourglassSpin 1s linear infinite;transform-origin:center center;}';
+      document.head.appendChild(spinStyle);
+    }
+    const setSmsBusy = (busy) => {
+      if (hourglassEl) {
+        hourglassEl.style.display = busy ? 'inline-block' : 'none';
+        hourglassEl.setAttribute('aria-hidden', busy ? 'false' : 'true');
+      }
+      if (confirmBtn) confirmBtn.disabled = !!busy;
+      if (resendBtn) resendBtn.disabled = !!busy;
+      if (cancelBtn) cancelBtn.disabled = !!busy;
+    };
+    confirmBtn.addEventListener('click', async () => {
+      if (confirmBtn.disabled) return;
+      setSmsBusy(true);
       const result = await confirmInternationalPhoneSms(overlay.querySelector('#intlSmsCodeInput').value);
       if (!result.success) {
+        setSmsBusy(false);
         showError(result.message);
         return;
       }
