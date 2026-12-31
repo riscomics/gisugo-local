@@ -1502,7 +1502,7 @@ async function handleFormSubmission(event) {
           showError('phone', 'This phone number is already registered.');
           const phoneEl = document.getElementById('phone');
           if (phoneEl) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          showSignupStayHint('SIGN UP', (created && created.message) || 'This phone number is already registered. Try signing in instead.', 'ℹ️');
+          showSignupStayHint('SIGN UP ERROR!', 'This phone number is already registered.\nTry a different number or try logging in instead.', 'ℹ️');
           return;
         }
         showInputGuideHint((created && created.message) || 'Could not create your account. Please try again.', 'SIGN UP', 'ℹ️');
@@ -1553,7 +1553,7 @@ async function handleFormSubmission(event) {
       const phoneEl = document.getElementById('phone');
       if (phoneEl) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (/already registered/i.test(phoneMsg)) {
-        showSignupStayHint('SIGN UP', 'This phone number is already registered. Try signing in instead.', 'ℹ️');
+        showSignupStayHint('SIGN UP ERROR!', 'This phone number is already registered.\nTry a different number or try logging in instead.', 'ℹ️');
       } else {
         showInputGuideHint(phoneMsg, 'SIGN UP', 'ℹ️');
       }
@@ -2009,7 +2009,7 @@ function showSignupStayHint(title, message, emoji) {
       <div style="background:linear-gradient(180deg, rgba(127, 29, 29, 0.98), rgba(69, 10, 10, 0.98)); border:1px solid rgba(248,113,113,0.7); border-radius:12px; padding:12px 14px 14px;">
         <div style="font-size:30px; line-height:1; margin-bottom:6px;">${emoji || 'ℹ️'}</div>
         <div style="font-size:12px; font-weight:800; letter-spacing:0.08em; margin-bottom:8px;">${title}</div>
-        <div style="font-size:14px; font-weight:600; line-height:1.38; margin-bottom:12px;">${message}</div>
+        <div style="font-size:14px; font-weight:600; line-height:1.38; margin-bottom:12px; white-space:pre-line;">${message}</div>
         <button type="button" id="signupStayHintOkay" style="min-width:120px;padding:10px 18px;border:none;border-radius:8px;background:#facc15;color:#111827;font-weight:800;cursor:pointer;">OKAY</button>
       </div>
     </div>
