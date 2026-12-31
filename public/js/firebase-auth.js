@@ -2667,10 +2667,13 @@ function currentUserUsesPhonePassword() {
   }
 }
 
-function getPhoneVerifyAuth() {
+function getPhoneVerifyApp() {
   const existing = firebase.apps.find((app) => app.name === 'phoneVerify');
-  const app = existing || firebase.initializeApp(firebase.app().options, 'phoneVerify');
-  return app.auth();
+  return existing || firebase.initializeApp(firebase.app().options, 'phoneVerify');
+}
+
+function getPhoneVerifyAuth() {
+  return getPhoneVerifyApp().auth();
 }
 
 function ensureIntlSmsRecaptchaHost() {
@@ -2693,14 +2696,17 @@ async function sendInternationalPhoneSms(e164Phone) {
   }
   try {
     ensureIntlSmsRecaptchaHost();
-    const verifyAuth = getPhoneVerifyAuth();
+    const verifyApp = getPhoneVerifyApp();
+    const verifyAuth = verifyApp.auth();
     if (window.__intlSmsRecaptcha) {
       try { window.__intlSmsRecaptcha.clear(); } catch (e) {}
       window.__intlSmsRecaptcha = null;
     }
+    // Compat RecaptchaVerifier wants the Firebase app, not Auth. Passing Auth
+    // makes the SDK see a missing apiKey and throw auth/invalid-api-key.
     window.__intlSmsRecaptcha = new firebase.auth.RecaptchaVerifier('intlSmsRecaptcha', {
       size: 'invisible'
-    }, verifyAuth);
+    }, verifyApp);
     intlPhoneVerifyConfirmation = await verifyAuth.signInWithPhoneNumber(phone, window.__intlSmsRecaptcha);
     intlPhoneVerifySentAt = Date.now();
     return { success: true };
