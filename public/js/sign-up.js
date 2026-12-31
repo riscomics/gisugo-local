@@ -70,6 +70,8 @@ const SIGNUP_I18N = {
     intlPhoneWarnTitle: 'CHECK PHONE NUMBER CAREFULLY',
     intlPhoneWarn: 'A verification code will be sent by SMS.',
     intlPhoneOkay: 'OKAY',
+    phoneTakenTitle: 'PHONE NUMBER ALREADY REGISTERED',
+    phoneTaken: 'This phone number is already registered. Try signing in instead.',
     intlPhoneTitle: 'Verify your phone',
     intlPhoneBody: 'Enter the 6-digit code sent to your phone.',
     intlPhoneConfirm: 'Verify',
@@ -130,6 +132,8 @@ const SIGNUP_I18N = {
     intlPhoneWarnTitle: 'SUSIHA UG TARONG ANG PHONE NUMBER',
     intlPhoneWarn: 'Padad-an kag verification code pinaagi sa SMS.',
     intlPhoneOkay: 'OKAY',
+    phoneTakenTitle: 'NAREGISTRO NA ANG PHONE NUMBER',
+    phoneTaken: 'Narehistro na kini nga phone number. Sulayi ang pag-sign in.',
     intlPhoneTitle: 'I-verify ang imong phone',
     intlPhoneBody: 'Ibutang ang 6-digit code nga gipadala sa imong phone.',
     intlPhoneConfirm: 'I-verify',
@@ -190,6 +194,8 @@ const SIGNUP_I18N = {
     intlPhoneWarnTitle: 'SURIING MABUTI ANG PHONE NUMBER',
     intlPhoneWarn: 'Magpapadala ng verification code sa SMS.',
     intlPhoneOkay: 'OKAY',
+    phoneTakenTitle: 'NAKAREHISTRO NA ANG PHONE NUMBER',
+    phoneTaken: 'Nakarehistro na ang phone number na ito. Subukan ang mag-sign in.',
     intlPhoneTitle: 'I-verify ang phone mo',
     intlPhoneBody: 'Ilagay ang 6-digit code na ipinadala sa phone mo.',
     intlPhoneConfirm: 'I-verify',
@@ -1502,6 +1508,8 @@ async function handleFormSubmission(event) {
           showError('phone', 'This phone number is already registered.');
           const phoneEl = document.getElementById('phone');
           if (phoneEl) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showSignupStayHint(tSignup('phoneTakenTitle'), tSignup('phoneTaken'));
+          return;
         }
         showInputGuideHint((created && created.message) || 'Could not create your account. Please try again.', 'SIGN UP', 'ℹ️');
         return;
@@ -1550,7 +1558,11 @@ async function handleFormSubmission(event) {
       showError('phone', phoneMsg);
       const phoneEl = document.getElementById('phone');
       if (phoneEl) phoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showInputGuideHint(phoneMsg, 'SIGN UP', 'ℹ️');
+      if (/already registered/i.test(phoneMsg)) {
+        showSignupStayHint(tSignup('phoneTakenTitle'), tSignup('phoneTaken'));
+      } else {
+        showInputGuideHint(phoneMsg, 'SIGN UP', 'ℹ️');
+      }
       return;
     }
     
@@ -1988,6 +2000,31 @@ function maybeShowNativeAppSignupPrompt() {
   });
   overlay.classList.add('show');
   overlay.setAttribute('aria-hidden', 'false');
+}
+
+function showSignupStayHint(title, message) {
+  let overlay = document.getElementById('signupStayHintOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'signupStayHintOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:11000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,0.55);';
+    document.body.appendChild(overlay);
+  }
+  overlay.innerHTML = `
+    <div style="width:min(88vw,360px);box-sizing:border-box;background:#0f172a;border:1px solid rgba(148,163,184,0.45);border-radius:16px;padding:20px 18px 16px;color:#e2e8f0;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,0.35);font-family:Arial,Helvetica,sans-serif;">
+      <div style="width:42px;height:42px;margin:0 auto 12px;border-radius:50%;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;">📱</div>
+      <div style="font-size:13px;font-weight:800;letter-spacing:0.06em;color:#f8fafc;margin-bottom:8px;">${title}</div>
+      <div style="font-size:14px;font-weight:500;line-height:1.45;color:#cbd5e1;margin-bottom:16px;">${message}</div>
+      <button type="button" id="signupStayHintOkay" style="min-width:120px;padding:10px 18px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">${tSignup('intlPhoneOkay')}</button>
+    </div>
+  `;
+  overlay.style.display = 'flex';
+  const okayBtn = document.getElementById('signupStayHintOkay');
+  if (okayBtn) {
+    okayBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+  }
 }
 
 function showInternationalPhoneWarning() {
